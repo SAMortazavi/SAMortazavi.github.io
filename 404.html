@@ -2,13 +2,28 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Page not found — Seyed Abolfazl Mortazavi</title>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <script>try { const t=localStorage.getItem('sam-portfolio-theme'); if(t==='light'||t==='dark') document.documentElement.dataset.theme=t; } catch(e) {}</script>
+  <link rel="stylesheet" href="/styles.css">
   <style>
-    :root{color-scheme:dark;font-family:Arial,Helvetica,sans-serif;background:#0b1014;color:#eff2e9}*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(circle at 70% 35%,#1b3124,transparent 42%),#0b1014;padding:25px}.shell{max-width:780px;width:100%;border:1px solid #33443c;border-radius:18px;padding:clamp(25px,6vw,62px)}.mark{font-size:29px;font-weight:900;letter-spacing:-2px}.mark span{color:#c9ff75}.tiny{font:700 11px monospace;letter-spacing:.08em;color:#a7bdac;margin-top:80px}.title{font-size:clamp(64px,13vw,136px);line-height:1.04;letter-spacing:-.09em;margin:15px 0}.title span{color:#c9ff75}.desc{color:#a9b9ae;font-size:17px;max-width:450px;line-height:1.7}.back{display:inline-flex;margin-top:30px;border-radius:999px;padding:14px 23px;background:#c9ff75;color:#102118;text-decoration:none;font-weight:800;font-size:13px}a:focus-visible{outline:2px solid white;outline-offset:4px}
+    body { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+    .error-card { width: min(680px,100%); background: var(--surface); border: 1px solid var(--line); padding: clamp(24px,6vw,60px); border-radius: var(--radius); }
+    .error-card .overline { margin-top: 42px; }
+    .error-card h1 { font-size: clamp(44px,9vw,88px); line-height: 1.05; letter-spacing: -.04em; font-weight: 650; }
+    .error-card h1 em { font-family: var(--serif); color: var(--accent); font-weight: 400; }
+    .error-card p:not(.overline) { color: var(--muted); margin: 18px 0 24px; max-width: 430px; }
   </style>
 </head>
-<body><main class="shell"><div class="mark">SAM<span>.</span></div><p class="tiny">HTTP ERROR / 404</p><h1 class="title">Lost<br><span>signal.</span></h1><p class="desc">This page isn't on the map. The portfolio is still one click away.</p><a class="back" href="/">Return to portfolio ↗</a></main></body>
+<body>
+  <main class="error-card">
+    <a class="brand-mark" href="/" aria-label="SAM, portfolio home">SAM<span>.</span></a>
+    <p class="overline">HTTP ERROR / 404</p>
+    <h1>Lost <em>signal.</em></h1>
+    <p>This page isn't on the map. The portfolio is still one click away.</p>
+    <a class="button button-bright" href="/">Return to portfolio <span aria-hidden="true">↗</span></a>
+  </main>
+</body>
 </html>
