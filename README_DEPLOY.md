@@ -22,6 +22,14 @@ If GitHub Pages is configured for a different branch, push to that branch instea
 - Subtle one-time section reveals, signal drawing, mouse-responsive card tilt, and hover responses. The footer motion switch and operating-system reduced-motion setting disable movement. No perpetual animation or animation library.
 - All existing photography, project images, résumé PDFs, SEO files and GitHub Pages configuration files are retained. The custom 404 page matches the redesign.
 
+## Touch interaction update
+
+- Touch and pen input now trigger brief press/release feedback on buttons, links, selected cards and information panels. Mouse tilt stays separate. Native scrolling and pinch zoom are retained; feedback cancels on movement, scrolling, pointer cancellation or loss of focus.
+- Mobile navigation fades and slides open/closed, with an inert closed state. Compact navigation extends through 1100 px on coarse-pointer touch-only tablets. Touch controls have 44 px minimum targets where applicable; search input uses 16 px type to avoid iOS focus zoom.
+- OS and site reduced-motion preferences disable animations. The interaction layer does not depend on third-party libraries or vibration APIs.
+- Offline Chromium touch emulation tested 320x568, 390x844, 412x915, 844x390, 768x1024, 1024x768 and 1366x1024: touch feedback, scroll cancellation, menu (where compact), theme, filters, reduced motion and horizontal overflow. Desktop pointer tilt and keyboard command palette also passed, with no JavaScript errors. Physical iOS/Android hardware and Safari/WebKit were not available for testing.
+- Compared with the previous redesign, only `styles.css`, `script.js` and this README changed.
+
 ## Editorial and preservation notes
 
 - Existing education GPAs remain **19.02/20 (M.Sc.)**, **19.07/20 (B.Sc.)**, and **19.38/20 (additional coursework)** by request. The two bundled résumé PDF files are byte-for-byte unchanged. Their differing GPA, mentoring and publication snapshots are intentionally not reconciled in this release.

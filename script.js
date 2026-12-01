@@ -32,7 +32,8 @@
     }
   }
   syncMotion();
-  motionQuery.addEventListener?.('change', syncMotion);
+  if (motionQuery.addEventListener) motionQuery.addEventListener('change', syncMotion);
+  else motionQuery.addListener?.(syncMotion);
   motionButton?.addEventListener('click', () => { userReduce = !userReduce; store('sam-portfolio-motion', userReduce ? 'reduce' : 'default'); syncMotion(); });
   root.classList.add('motion-ready');
 
@@ -42,6 +43,7 @@
   const cv = $('.cv-dropdown');
   const closeMenu = () => {
     nav?.classList.remove('open');
+    syncNav();
     menuButton?.setAttribute('aria-expanded', 'false');
     menuButton?.setAttribute('aria-label', 'Open navigation');
   };
@@ -50,6 +52,7 @@
     menuButton.setAttribute('aria-expanded', String(open));
     menuButton.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
     nav?.classList.toggle('open', open);
+    syncNav();
     if (cv) cv.open = false;
   });
   $$('.primary-nav a').forEach(a => a.addEventListener('click', closeMenu));
@@ -62,7 +65,17 @@
     if (nav?.classList.contains('open')) { closeMenu(); menuButton?.focus(); }
     if (cv?.open) { cv.open = false; $('summary', cv)?.focus(); }
   });
-  matchMedia('(min-width: 931px)').addEventListener?.('change', closeMenu);
+  const compactNav = matchMedia('(max-width: 930px), (max-width: 1100px) and (hover: none) and (pointer: coarse)');
+  const syncNav = () => {
+    if (!nav) return;
+    const closed = compactNav.matches && !nav.classList.contains('open');
+    nav.inert = closed;
+    if (closed) nav.setAttribute('aria-hidden', 'true'); else nav.removeAttribute('aria-hidden');
+  };
+  const resetNav = () => { closeMenu(); syncNav(); };
+  if (compactNav.addEventListener) compactNav.addEventListener('change', resetNav);
+  else compactNav.addListener?.(resetNav);
+  syncNav();
 
   // Scroll progress and stable active section, batched into one animation frame.
   const progress = $('#readingProgress');
@@ -123,6 +136,52 @@
     card.addEventListener('pointercancel', reset);
   });
   $$('.bar-spectrum,.flow-wave').forEach(group => [...group.children].forEach((el, i) => el.style.setProperty('--bar-i', i)));
+
+  // Touch/pen feedback uses actual input type, including hybrid tablets.
+  // No pointer capture or preventDefault: scrolling, zooming and native links stay native.
+  if ('PointerEvent' in window) {
+    root.classList.add('pointer-feedback');
+    const controls = 'a[href],button:not(:disabled),summary';
+    const panels = '.research-viz,.hero-trace,.industry-card,.research-small,.industry-feature';
+    let press = null;
+    let releaseTimer = 0;
+    let releasing = null;
+    const clearRelease = () => {
+      clearTimeout(releaseTimer);
+      if (releasing) releasing.classList.remove('touch-pressed');
+      releasing = null;
+    };
+    const clearPress = (hold = false) => {
+      if (!press) return;
+      const { el, start } = press;
+      press = null;
+      if (hold && !reduced()) {
+        releasing = el;
+        releaseTimer = setTimeout(clearRelease, Math.max(0, 90 - (performance.now() - start)));
+      } else el.classList.remove('touch-pressed');
+    };
+    const cancelFeedback = () => { clearPress(); clearRelease(); };
+    document.addEventListener('pointerdown', e => {
+      cancelFeedback();
+      if (!e.isPrimary || (e.pointerType !== 'touch' && e.pointerType !== 'pen') || reduced()) return;
+      const el = e.target.closest?.(controls) || e.target.closest?.(panels);
+      if (!el || el.matches(':disabled') || el.closest('[inert]')) return;
+      press = { el, id: e.pointerId, x: e.clientX, y: e.clientY, start: performance.now() };
+      el.classList.add('touch-pressed');
+    }, { passive: true });
+    document.addEventListener('pointermove', e => {
+      if (press && e.pointerId === press.id && Math.hypot(e.clientX - press.x, e.clientY - press.y) > 10) cancelFeedback();
+    }, { passive: true });
+    document.addEventListener('pointerup', e => { if (press?.id === e.pointerId) clearPress(true); }, { passive: true });
+    document.addEventListener('pointercancel', cancelFeedback, { passive: true });
+    document.addEventListener('lostpointercapture', () => { if (press) cancelFeedback(); }, { passive: true });
+    addEventListener('scroll', cancelFeedback, { passive: true, capture: true });
+    addEventListener('blur', cancelFeedback);
+    document.addEventListener('visibilitychange', cancelFeedback);
+    motionButton?.addEventListener('click', cancelFeedback);
+    if (motionQuery.addEventListener) motionQuery.addEventListener('change', cancelFeedback);
+    else motionQuery.addListener?.(cancelFeedback);
+  }
 
   // Project filters with screen-reader result count.
   const filterButtons = $$('.project-filter');
