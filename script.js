@@ -1,267 +1,353 @@
 (() => {
   'use strict';
   const root = document.documentElement;
-  const $ = (s, scope = document) => scope.querySelector(s);
-  const $$ = (s, scope = document) => [...scope.querySelectorAll(s)];
-  const stored = key => { try { return localStorage.getItem(key); } catch { return null; } };
-  const store = (key, value) => { try { localStorage.setItem(key, value); } catch { /* optional */ } };
-
-  // Theme: keep the original preference key, apply before paint in index.html.
-  const themeButton = $('#themeToggle');
-  const applyTheme = value => {
-    root.dataset.theme = value;
-    themeButton?.setAttribute('aria-label', `Switch to ${value === 'dark' ? 'light' : 'dark'} theme`);
-    $('meta[name="theme-color"]')?.setAttribute('content', value === 'dark' ? '#101715' : '#f7f7f0');
-    store('sam-portfolio-theme', value);
-  };
-  applyTheme(stored('sam-portfolio-theme') === 'light' ? 'light' : 'dark');
-  themeButton?.addEventListener('click', () => applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
-
-  // Accessible, persistent motion preference. OS preference always wins.
+  const one = (selector, scope = document) => scope.querySelector(selector);
+  const all = (selector, scope = document) => Array.from(scope.querySelectorAll(selector));
+  const read = key => { try { return localStorage.getItem('sam-portfolio-' + key) } catch { return null } };
+  const save = (key, value) => { try { localStorage.setItem('sam-portfolio-' + key,value) } catch { /* Optional preferences. */ } };
+  const mediaChange = (query,fn) => query.addEventListener ? query.addEventListener('change',fn) : query.addListener(fn);
   const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
-  const hoverQuery = matchMedia('(hover: hover) and (pointer: fine)');
-  const motionButton = $('#motionToggle');
-  let userReduce = stored('sam-portfolio-motion') === 'reduce';
-  const reduced = () => userReduce || motionQuery.matches;
-  function syncMotion() {
-    root.classList.toggle('reduce-motion', reduced());
-    motionButton?.setAttribute('aria-pressed', String(reduced()));
-    if (motionButton) {
-      motionButton.textContent = motionQuery.matches ? 'Motion reduced (system)' : userReduce ? 'Enable motion' : 'Reduce motion';
-      motionButton.disabled = motionQuery.matches;
+  const reduced = () => root.classList.contains('reduce-motion') || motionQuery.matches;
+  root.classList.add('js');
+  one('#year').textContent = new Date().getFullYear();
+
+  const theme = one('#theme');
+  function setTheme(mode) {
+    root.dataset.theme = mode;
+    const label = mode === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+    theme.title = label;
+    theme.setAttribute('aria-label',label);
+    one('meta[name="theme-color"]').content = mode === 'dark' ? '#070c13' : '#f6f9fc';
+  }
+  setTheme(root.dataset.theme);
+  theme.addEventListener('click',() => {
+    setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+    save('theme',root.dataset.theme);
+  });
+
+  // One setting for the hero, diagram transitions and all gesture feedback.
+  let paused = read('motion') === 'reduce';
+  const motionButtons = all('.motion');
+  function setMotion() {
+    const off = paused || motionQuery.matches;
+    root.classList.toggle('reduce-motion',off);
+    const label = motionQuery.matches ? 'Motion reduced by system' : off ? 'Enable animations' : 'Pause animations';
+    for (const button of motionButtons) {
+      button.disabled = motionQuery.matches;
+      button.title = label;
+      button.setAttribute('aria-label',label);
+    }
+    one('#motionText').textContent = label;
+    if (off) {
+      document.getAnimations?.().forEach(animation => animation.cancel());
+      all('.pressed,.arrive,.drawing,.replay').forEach(el => el.classList.remove('pressed','arrive','drawing','replay'));
     }
   }
-  syncMotion();
-  if (motionQuery.addEventListener) motionQuery.addEventListener('change', syncMotion);
-  else motionQuery.addListener?.(syncMotion);
-  motionButton?.addEventListener('click', () => { userReduce = !userReduce; store('sam-portfolio-motion', userReduce ? 'reduce' : 'default'); syncMotion(); });
-  root.classList.add('motion-ready');
+  mediaChange(motionQuery,setMotion);
+  motionButtons.forEach(button => button.addEventListener('click',() => {
+    paused = !paused;
+    save('motion',paused ? 'reduce' : 'default');
+    setMotion();
+  }));
+  setMotion();
 
-  // Menu and CV disclosure.
-  const nav = $('#primaryNav');
-  const menuButton = $('#menuToggle');
-  const cv = $('.cv-dropdown');
-  const closeMenu = () => {
-    nav?.classList.remove('open');
-    syncNav();
-    menuButton?.setAttribute('aria-expanded', 'false');
-    menuButton?.setAttribute('aria-label', 'Open navigation');
-  };
-  menuButton?.addEventListener('click', () => {
-    const open = menuButton.getAttribute('aria-expanded') !== 'true';
-    menuButton.setAttribute('aria-expanded', String(open));
-    menuButton.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-    nav?.classList.toggle('open', open);
-    syncNav();
-    if (cv) cv.open = false;
-  });
-  $$('.primary-nav a').forEach(a => a.addEventListener('click', closeMenu));
-  document.addEventListener('click', e => {
-    if (cv && !cv.contains(e.target)) cv.open = false;
-    if (nav && menuButton && !nav.contains(e.target) && !menuButton.contains(e.target)) closeMenu();
-  });
-  document.addEventListener('keydown', e => {
-    if (e.key !== 'Escape') return;
-    if (nav?.classList.contains('open')) { closeMenu(); menuButton?.focus(); }
-    if (cv?.open) { cv.open = false; $('summary', cv)?.focus(); }
-  });
-  const compactNav = matchMedia('(max-width: 930px), (max-width: 1100px) and (hover: none) and (pointer: coarse)');
-  const syncNav = () => {
-    if (!nav) return;
-    const closed = compactNav.matches && !nav.classList.contains('open');
-    nav.inert = closed;
-    if (closed) nav.setAttribute('aria-hidden', 'true'); else nav.removeAttribute('aria-hidden');
-  };
-  const resetNav = () => { closeMenu(); syncNav(); };
-  if (compactNav.addEventListener) compactNav.addEventListener('change', resetNav);
-  else compactNav.addListener?.(resetNav);
-  syncNav();
-
-  // Scroll progress and stable active section, batched into one animation frame.
-  const progress = $('#readingProgress');
-  const navLinks = $$('.primary-nav a[href^="#"]');
-  const sections = navLinks.map(a => $(a.getAttribute('href'))).filter(Boolean);
-  let pending = false;
-  function updateScroll() {
-    const max = root.scrollHeight - innerHeight;
-    if (progress) progress.style.width = `${max > 0 ? Math.min(100, Math.max(0, scrollY / max * 100)) : 0}%`;
-    const line = Math.min(innerHeight * .42, 250);
-    let active = null;
-    for (const section of sections) if (section.getBoundingClientRect().top <= line) active = section.id;
-    if ($('#contact')?.getBoundingClientRect().top <= line) active = null;
-    navLinks.forEach(link => {
-      const current = link.getAttribute('href') === `#${active}`;
-      link.classList.toggle('active', current);
-      if (current) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current');
-    });
-    pending = false;
+  // The menu remains a normal list of links if JavaScript is unavailable.
+  const header = one('#siteHeader');
+  const menu = one('#menu');
+  const nav = one('#mainNav');
+  const compact = matchMedia('(max-width:1000px),(max-width:1100px) and (pointer:coarse)');
+  function setMenu(open, focus=false) {
+    nav.classList.toggle('open',open);
+    menu.setAttribute('aria-expanded',String(open));
+    menu.setAttribute('aria-label',open ? 'Close menu' : 'Open menu');
+    nav.inert = compact.matches && !open;
+    if (focus) (open ? one('a',nav) : menu).focus({preventScroll:true});
   }
-  function requestScroll() { if (!pending) { pending = true; requestAnimationFrame(updateScroll); } }
-  addEventListener('scroll', requestScroll, { passive: true });
-  addEventListener('resize', requestScroll, { passive: true });
-  addEventListener('load', requestScroll, { once: true });
-  updateScroll();
+  setMenu(false);
+  mediaChange(compact,()=> setMenu(false));
+  menu.addEventListener('click',e=>setMenu(!nav.classList.contains('open'),e.detail===0));
+  document.addEventListener('click',e=>{
+    if (nav.classList.contains('open') && !menu.contains(e.target)) setMenu(false);
+  });
+  document.addEventListener('focusin',e=>{
+    if (nav.classList.contains('open') && !header.contains(e.target)) setMenu(false);
+  });
 
-  // One-time reveal on entering viewport. Content is never hidden in the base CSS.
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) if (entry.isIntersecting) {
-        if (!reduced()) entry.target.classList.add('reveal-in');
-        observer.unobserve(entry.target);
-        entry.target.addEventListener('animationend', () => entry.target.classList.remove('reveal-in'), { once: true });
+  const progress = one('#progress');
+  const navLinks = all('a[href^="#"]',nav);
+  const sections = all('main .chapter');
+  let active, queued = false;
+  function paintScroll() {
+    queued = false;
+    const distance = document.documentElement.scrollHeight-innerHeight;
+    let id = 'top';
+    const edge = Math.min(innerHeight*.37,260);
+    for(const section of sections) {
+      if(section.getBoundingClientRect().top<=edge) id=section.id;
+    }
+    if(scrollY>=distance-1) id='contact';
+    if (id!==active) {
+      for (const link of navLinks) {
+        if(link.hash==='#'+id) link.setAttribute('aria-current','location');
+        else link.removeAttribute('aria-current');
       }
-    }, { threshold: .12 });
-    $$('.section-heading,.bridge-top,.research-feature,.industry-feature,.recognition-grid,.about-top,.contact-grid').forEach(el => observer.observe(el));
+      active=id;
+    }
+    if(!reduced()) progress.style.transform='scaleX('+ Math.min(1,Math.max(0,scrollY/Math.max(1,distance))) +')';
   }
-
-  // Small pointer-dependent tilt only on selected cards, never on touch devices.
-  $$('.bridge-card,.project-card,.hero-award').forEach(card => {
-    card.classList.add('tilt-card');
-    let frame = 0;
-    const reset = () => { cancelAnimationFrame(frame); card.style.removeProperty('--rx'); card.style.removeProperty('--ry'); };
-    card.addEventListener('pointermove', event => {
-      if (reduced() || !hoverQuery.matches || event.pointerType !== 'mouse') return;
-      cancelAnimationFrame(frame);
-      const { clientX, clientY } = event;
-      frame = requestAnimationFrame(() => {
-        const box = card.getBoundingClientRect();
-        if (!box.width || !box.height) return;
-        const x = Math.max(-1, Math.min(1, (clientX - box.left) / box.width * 2 - 1));
-        const y = Math.max(-1, Math.min(1, (clientY - box.top) / box.height * 2 - 1));
-        card.style.setProperty('--rx', `${(-y * 2.2).toFixed(2)}deg`);
-        card.style.setProperty('--ry', `${(x * 2.2).toFixed(2)}deg`);
-      });
-    }, { passive: true });
-    card.addEventListener('pointerleave', reset);
-    card.addEventListener('pointercancel', reset);
-  });
-  $$('.bar-spectrum,.flow-wave').forEach(group => [...group.children].forEach((el, i) => el.style.setProperty('--bar-i', i)));
-
-  // Touch/pen feedback uses actual input type, including hybrid tablets.
-  // No pointer capture or preventDefault: scrolling, zooming and native links stay native.
-  if ('PointerEvent' in window) {
-    root.classList.add('pointer-feedback');
-    const controls = 'a[href],button:not(:disabled),summary';
-    const panels = '.research-viz,.hero-trace,.industry-card,.research-small,.industry-feature';
-    let press = null;
-    let releaseTimer = 0;
-    let releasing = null;
-    const clearRelease = () => {
-      clearTimeout(releaseTimer);
-      if (releasing) releasing.classList.remove('touch-pressed');
-      releasing = null;
-    };
-    const clearPress = (hold = false) => {
-      if (!press) return;
-      const { el, start } = press;
-      press = null;
-      if (hold && !reduced()) {
-        releasing = el;
-        releaseTimer = setTimeout(clearRelease, Math.max(0, 90 - (performance.now() - start)));
-      } else el.classList.remove('touch-pressed');
-    };
-    const cancelFeedback = () => { clearPress(); clearRelease(); };
-    document.addEventListener('pointerdown', e => {
-      cancelFeedback();
-      if (!e.isPrimary || (e.pointerType !== 'touch' && e.pointerType !== 'pen') || reduced()) return;
-      const el = e.target.closest?.(controls) || e.target.closest?.(panels);
-      if (!el || el.matches(':disabled') || el.closest('[inert]')) return;
-      press = { el, id: e.pointerId, x: e.clientX, y: e.clientY, start: performance.now() };
-      el.classList.add('touch-pressed');
-    }, { passive: true });
-    document.addEventListener('pointermove', e => {
-      if (press && e.pointerId === press.id && Math.hypot(e.clientX - press.x, e.clientY - press.y) > 10) cancelFeedback();
-    }, { passive: true });
-    document.addEventListener('pointerup', e => { if (press?.id === e.pointerId) clearPress(true); }, { passive: true });
-    document.addEventListener('pointercancel', cancelFeedback, { passive: true });
-    document.addEventListener('lostpointercapture', () => { if (press) cancelFeedback(); }, { passive: true });
-    addEventListener('scroll', cancelFeedback, { passive: true, capture: true });
-    addEventListener('blur', cancelFeedback);
-    document.addEventListener('visibilitychange', cancelFeedback);
-    motionButton?.addEventListener('click', cancelFeedback);
-    if (motionQuery.addEventListener) motionQuery.addEventListener('change', cancelFeedback);
-    else motionQuery.addListener?.(cancelFeedback);
+  function scheduleScroll() {
+    if (!queued) { queued=true; requestAnimationFrame(paintScroll) }
   }
+  addEventListener('scroll',scheduleScroll,{passive:true});
+  addEventListener('resize',scheduleScroll);
+  if('ResizeObserver' in window) new ResizeObserver(scheduleScroll).observe(document.body);
+  paintScroll();
 
-  // Project filters with screen-reader result count.
-  const filterButtons = $$('.project-filter');
-  const projects = $$('.project-card');
-  filterButtons.forEach(button => button.addEventListener('click', () => {
-    const filter = button.dataset.filter;
-    filterButtons.forEach(b => { b.classList.toggle('active', b === button); b.setAttribute('aria-pressed', String(b === button)); });
-    let count = 0;
-    projects.forEach(project => {
-      const visible = filter === 'all' || (project.dataset.tags || '').split(' ').includes(filter);
-      project.hidden = !visible;
-      if (visible) count++;
-    });
-    if ($('#filterStatus')) $('#filterStatus').textContent = `${count} project${count === 1 ? '' : 's'} shown.`;
+  // Paper titles and the email share a clipboard action and a manual fallback.
+  const feedback=one('#feedback');
+  let clearNotice;
+  async function copy(source,success) {
+    let notice=success;
+    try {
+      await navigator.clipboard.writeText(source.textContent.trim());
+    } catch {
+      const selection=window.getSelection();
+      const range=document.createRange();
+      range.selectNodeContents(source);
+      selection.removeAllRanges();
+      selection.addRange(range);
+      notice='Text selected. Use Copy on your device.';
+    }
+    feedback.textContent=notice;
+    clearTimeout(clearNotice);
+    clearNotice=setTimeout(()=>feedback.textContent='',3000);
+  }
+  one('#copyEmail').addEventListener('click',()=>copy(one('.email'),'Email address copied'));
+  all('.copy-title').forEach(button=>button.addEventListener('click',()=>{
+    copy(one('h3',button.closest('article')),'Paper title copied');
   }));
 
-  // Email copy, with manual fallback for restricted browser permissions.
-  const copy = $('#copyEmail');
-  copy?.addEventListener('click', async () => {
-    const link = $('.email-link');
-    const email = link?.getAttribute('href')?.replace(/^mailto:/, '') || '';
-    const message = $('#copyFeedback');
-    if (!email || !message) return;
-    try { await navigator.clipboard.writeText(email); message.textContent = 'Email copied.'; }
-    catch {
-      const range = document.createRange(); range.selectNodeContents(link);
-      const selection = getSelection(); selection.removeAllRanges(); selection.addRange(range);
-      message.textContent = 'Select and copy the email address manually.';
-    }
-  });
+  const projects=all('.project');
+  const filters=all('[data-filter]');
+  function filterWork(value) {
+    const previous=new Map(projects.map(card=>[card,card.getBoundingClientRect()]));
+    for (const button of filters) button.setAttribute('aria-pressed',String(button.dataset.filter===value));
+    const visible=projects.filter(card=>{
+      card.hidden=value!=='all' && !card.dataset.tags.split(' ').includes(value);
+      return !card.hidden;
+    });
+    one('#filterStatus').textContent=visible.length + (visible.length===1 ? ' project' : ' projects') + ' shown.';
+    if(reduced()) return;
+    const next=visible.map(card=>card.getBoundingClientRect());
+    visible.forEach((card,i)=>{
+      const first=previous.get(card);
+      const start=first.width ? 'translate('+(first.left-next[i].left)+'px,'+(first.top-next[i].top)+'px)' : 'translateY(12px)';
+      card.animate?.([{transform:start,opacity:first.width?1:0},{transform:'none',opacity:1}],
+        {duration:390,delay:i*25,easing:'cubic-bezier(.22,1,.36,1)'});
+    });
+  }
+  filters.forEach(button=>button.addEventListener('click',()=>{
+    if(button.getAttribute('aria-pressed')!=='true') filterWork(button.dataset.filter);
+  }));
 
-  // Searchable native dialog. Ctrl/Cmd+K; Enter opens first result; arrows move focus.
-  const dialog = $('#commandDialog');
-  const commandButton = $('#commandToggle');
-  const input = $('#commandInput');
-  const results = $('#commandLinks');
-  const commands = [
-    ['Home', '#top'], ['Research · EEG & neuroscience', '#research'], ['Industry · Speech & applied AI', '#industry'],
-    ['Recognition & awards', '#recognition'], ['Publications', '#publications'], ['Public projects', '#work'],
-    ['Education & mentoring', '#about'], ['Contact', '#contact'],
-    ['Academic CV (PDF)', 'Resumes/Seyed_Abolfazl_Mortazavi_Academic_CV.pdf'],
-    ['Industry résumé (PDF)', 'Resumes/Seyed_Abolfazl_Mortazavi_Resume.pdf'],
-    ['GitHub', 'https://github.com/SAMortazavi'], ['LinkedIn', 'https://www.linkedin.com/in/SAMortazavi']
+  // Task data and illustrative traces are separate. No trial recordings are served.
+  const tasks=[
+    ['99%','Passive viewing',1],
+    ['94%','3 gaze directions',3],
+    ['≈86%','5 gaze directions',5]
   ];
-  let returnFocus = null;
-  function renderCommands() {
-    if (!results || !input) return;
-    const q = input.value.toLowerCase().trim();
-    results.replaceChildren();
-    const matches = commands.filter(([name]) => name.toLowerCase().includes(q));
-    for (const [name, href] of matches) {
-      const a = document.createElement('a'); a.href = href; a.textContent = name;
-      const icon = document.createElement('span'); icon.textContent = href.startsWith('#') ? '↳' : '↗'; icon.setAttribute('aria-hidden', 'true'); a.append(icon);
-      if (!href.startsWith('#')) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
-      a.addEventListener('click', () => dialog.close()); results.append(a);
+  const scope=one('.scope');
+  const switches=all('[data-task]');
+  const traces=all('#traces path');
+  const ns='http://www.w3.org/2000/svg';
+  function replay(el,animation) {
+    if (reduced()) return;
+    el.classList.remove(animation);
+    void el.offsetWidth;
+    el.classList.add(animation);
+  }
+  function selectTask(index,animate) {
+    const [score,description,positions]=tasks[index];
+    one('#score').textContent=score;
+    one('#task').textContent=description;
+    one('.targets').dataset.count=positions;
+    switches.forEach((button,i)=>button.setAttribute('aria-pressed',String(index===i)));
+    traces.forEach((path,channel)=>{
+      const points=[];
+      const phase=index*2+channel*1.1;
+      for(let x=0;x<=480;x++) {
+        const t=x/480;
+        const alpha=3.8*Math.sin(52*t+phase)+2.5*Math.sin(94*t+phase*2);
+        const beta=1.6*Math.cos(183*t+phase)+1.4*Math.sin(238*t+phase*.6);
+        const blink=(channel===0?10:4)*Math.exp(-((x-140-index*45)**2)/125);
+        const y=channel*39+19.5+(alpha+beta)*(.91+.3*Math.cos(11*t+phase))-blink;
+        points.push(x+','+y.toFixed(1));
+      }
+      path.setAttribute('d','M'+points.join(' '));
+      path.setAttribute('pathLength','1');
+    });
+    if (animate) replay(scope,'drawing');
+  }
+  switches.forEach((button,i)=>button.addEventListener('click',()=> selectTask(i,true)));
+  selectTask(1,false);
+  const voice=one('.voice');
+  const spectrum=one('#spectrum');
+  for(let i=0;i<120;i++) {
+    const line=document.createElementNS(ns,'path');
+    const t=i/120;
+    const peak=(p,w)=>Math.exp(-(((t-p)/w)**2));
+    const h=3+(41*peak(.14,.059)+69*peak(.35,.085)+32*peak(.53,.048)+62*peak(.67,.075)+31*peak(.83,.045))*(.28+.72*Math.abs(Math.sin(i*9.41+Math.cos(i*.72)*2)));
+    line.setAttribute('d','M'+(2+i*4)+' '+(75-h)+'v'+(h*2));
+    line.style.setProperty('--delay',(i*7)+'ms');
+    line.setAttribute('opacity',String(.6+.4*Math.sin(i*.27)**2));
+    spectrum.append(line);
+  }
+  voice.addEventListener('pointerenter',()=>replay(voice,'replay'));
+  voice.addEventListener('pointerdown',()=>replay(voice,'replay'));
+  if ('IntersectionObserver' in window) {
+    const reveal=new IntersectionObserver(entries=>{
+      entries.forEach(({target,isIntersecting})=>{
+        if(!isIntersecting) return;
+        reveal.unobserve(target);
+        if(reduced()) return;
+        target.classList.add('arrive');
+        if(target===scope) scope.classList.add('drawing');
+        if(target===voice) voice.classList.add('replay');
+      });
+    },{threshold:.07});
+    [...all('[data-reveal]'),voice].forEach(el=>reveal.observe(el));
+    document.addEventListener('animationend',e=>{
+      if(e.animationName==='enter') e.target.classList.remove('arrive');
+    });
+  }
+
+  // Tilt follows a mouse. Touch and pen get press feedback without interfering with scrolling.
+  projects.forEach(card=>{
+    let frame;
+    function reset() {
+      cancelAnimationFrame(frame);
+      card.style.removeProperty('--x');
+      card.style.removeProperty('--y');
     }
-    if (!matches.length) { const p = document.createElement('p'); p.textContent = 'No matching destinations.'; results.append(p); }
+    card.addEventListener('pointermove',e=>{
+      if(reduced() || e.pointerType!=='mouse') return;
+      cancelAnimationFrame(frame);
+      frame=requestAnimationFrame(()=>{
+        const rect=card.getBoundingClientRect();
+        card.style.setProperty('--x',((.5-(e.clientY-rect.top)/rect.height)*4)+'deg');
+        card.style.setProperty('--y',(((e.clientX-rect.left)/rect.width-.5)*4)+'deg');
+      });
+    },{passive:true});
+    card.addEventListener('pointerleave',reset);
+    card.addEventListener('pointercancel',reset);
+  });
+  let press,timer;
+  function release() {
+    clearTimeout(timer);
+    press?.el.classList.remove('pressed');
+    press=null;
   }
-  function openCommand() {
-    if (!dialog?.showModal || dialog.open || !input) return;
-    returnFocus = document.activeElement; closeMenu(); if (cv) cv.open = false;
-    input.value = ''; renderCommands(); dialog.showModal(); input.focus();
+  document.addEventListener('pointerdown',e=>{
+    release();
+    if(e.pointerType==='mouse' || !e.isPrimary || reduced()) return;
+    const el=e.target.closest('button:not(:disabled),a,summary,.graduation,.scope-graph');
+    if(!el)return;
+    press={el,x:e.clientX,y:e.clientY,id:e.pointerId};
+    el.classList.add('pressed');
+  },{passive:true});
+  document.addEventListener('pointermove',e=>{
+    if(press && Math.hypot(e.clientX-press.x,e.clientY-press.y)>10) release();
+  },{passive:true});
+  document.addEventListener('pointerup',e=>{
+    if (press?.id===e.pointerId) timer=setTimeout(release,95);
+  },{passive:true});
+  document.addEventListener('pointercancel',release,{passive:true});
+  document.addEventListener('scroll',release,{passive:true,capture:true});
+  window.addEventListener('blur',release);
+  document.addEventListener('visibilitychange',release);
+
+  // Search existing links and headings so locations stay in sync as the portfolio changes.
+  const dialog=one('#search');
+  const input=one('#query');
+  const results=one('#results');
+  const openButton=one('#openSearch');
+  const destinations=[
+    ['Overview','#top','name home seyed abolfazl mortazavi'],
+    ['Research · Gaze decoding','#research','EEG fMRI neuroscience eye tracking thesis'],
+    ['Industry · Speech AI at Shatel','#industry','work experience ASR WER OCR watermarking emotions'],
+    ['Publications','#publications','papers zicall beyond silence ieee ikt manuscript'],
+    ['Public projects','#work','github code'],
+    ['Recognition · iAAA 2026','#recognition','award speaker identification'],
+    ['About · Education and teaching','#about','sharif amirkabir gpa mentoring'],
+    ['Get in touch','#contact','email collaboration contact'],
+    ['Academic CV (PDF)',one('.cv-pair a').getAttribute('href'),'resume'],
+    ['Industry résumé (PDF)',one('.cv-pair a:last-child').getAttribute('href'),'cv'],
+    ['GitHub',one('.socials a').href,'repositories'],
+    ['LinkedIn',one('.socials a:nth-child(2)').href,'profile'],
+    ...projects.map(card=>[one('h3',card).textContent,card.href,card.dataset.tags+' '+card.textContent])
+  ];
+  const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  function search(){
+    const terms=normalize(input.value).trim().split(/\s+/);
+    const matches=destinations.filter(([name,,keywords])=>terms.every(t=>normalize(name+' '+keywords).includes(t)));
+    results.replaceChildren();
+    results.scrollTop=0;
+    for(const [name,href] of matches) {
+      const link=document.createElement('a');
+      link.textContent=name;
+      link.setAttribute('href',href);
+      const icon=one('.text-link svg').cloneNode(true);
+      if(href.startsWith('#')) one('use',icon).setAttribute('href','#i-right');
+      else {link.target='_blank'; link.rel='noopener noreferrer'}
+      link.append(icon);
+      link.addEventListener('click',()=>dialog.close());
+      results.append(link);
+    }
+    one('#resultStatus').textContent=matches.length+' destinations';
+    if (!matches.length) {
+      const empty=document.createElement('p');
+      empty.textContent='No matches. Try “EEG”, “speech” or “CV”.';
+      results.append(empty);
+    }
   }
-  if (!dialog?.showModal && commandButton) commandButton.hidden = true;
-  commandButton?.addEventListener('click', openCommand);
-  $('#commandClose')?.addEventListener('click', () => dialog.close());
-  input?.addEventListener('input', renderCommands);
-  dialog?.addEventListener('close', () => { if (returnFocus instanceof HTMLElement) returnFocus.focus({ preventScroll: true }); });
-  dialog?.addEventListener('click', e => { if (e.target === dialog) { const r = dialog.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close(); } });
-  document.addEventListener('keydown', e => {
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k' && dialog?.showModal) { e.preventDefault(); if (dialog.open) dialog.close(); else openCommand(); }
-    if (!dialog?.open) return;
-    const links = $$('a', results);
-    if (e.key === 'Enter' && document.activeElement === input && links.length) { e.preventDefault(); links[0].click(); }
-    if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && links.length) {
-      e.preventDefault(); const current = links.indexOf(document.activeElement);
-      if (current < 0) (e.key === 'ArrowDown' ? links[0] : links.at(-1)).focus();
-      else if (current === 0 && e.key === 'ArrowUp') input.focus();
-      else links[(current + (e.key === 'ArrowDown' ? 1 : -1) + links.length) % links.length].focus();
+  function showSearch(){
+    if(!dialog.showModal || dialog.open) return;
+    setMenu(false);
+    input.value='';
+    search();
+    dialog.showModal();
+    input.focus();
+  }
+  if(!dialog.showModal) openButton.hidden=true;
+  openButton.addEventListener('click',showSearch);
+  one('#closeSearch').addEventListener('click',()=>dialog.close());
+  input.addEventListener('input',search);
+  dialog.addEventListener('click',e=>{
+    if(e.target!==dialog)return;
+    const r=dialog.getBoundingClientRect();
+    if(e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom) dialog.close();
+  });
+  document.addEventListener('keydown',e=>{
+    if (e.isComposing) return;
+    if (e.key==='Escape' && nav.classList.contains('open')) setMenu(false,true);
+    if((e.metaKey||e.ctrlKey) && e.key.toLowerCase()==='k' && dialog.showModal){
+      e.preventDefault();
+      if(dialog.open) dialog.close();
+      else showSearch();
+      return;
+    }
+    if(!dialog.open)return;
+    const links=all('a',results);
+    if (!links.length) return;
+    if(e.key==='Enter' && document.activeElement===input) {
+      e.preventDefault();
+      links[0].click();
+    }
+    if(e.key==='ArrowDown' || e.key==='ArrowUp') {
+      e.preventDefault();
+      const list=[input,...links];
+      const index=Math.max(list.indexOf(document.activeElement),0);
+      list[(index+(e.key==='ArrowDown'?1:-1)+list.length)%list.length].focus();
     }
   });
-  const year = $('#currentYear'); if (year) year.textContent = String(new Date().getFullYear());
 })();

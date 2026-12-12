@@ -1,174 +1,483 @@
-<!DOCTYPE html>
-
-<html data-theme="dark" lang="en">
+<!doctype html>
+<html lang="en" data-theme="dark">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="dark light" name="color-scheme"/>
-<meta content="#101715" name="theme-color"/>
-<title>Seyed Abolfazl Mortazavi — AI Researcher &amp; ML Engineer</title>
-<meta content="Seyed Abolfazl Mortazavi — AI researcher and machine learning engineer combining EEG and computational neuroscience research with real-world speech AI, computer vision, and production ML at Shatel." name="description"/>
-<meta content="Seyed Abolfazl Mortazavi" name="author"/>
-<meta content="Seyed Abolfazl Mortazavi, SAMortazavi, AI Researcher, Machine Learning, EEG, EEG-fMRI, BCI, Speech AI, ASR, Persian NLP, Shatel, Sharif University" name="keywords"/>
-<meta content="website" property="og:type"/>
-<meta content="Seyed Abolfazl Mortazavi — Research meets real-world AI" property="og:title"/>
-<meta content="From neural decoding and EEG–fMRI to production speech intelligence. Research and engineering, in one place." property="og:description"/>
-<meta content="https://samortazavi.github.io/" property="og:url"/>
-<meta content="https://samortazavi.github.io/assets/images/portrait-hero.jpg" property="og:image"/>
-<meta content="summary_large_image" name="twitter:card"/>
-<link href="https://samortazavi.github.io/" rel="canonical"/>
-<link href="assets/favicon.svg" rel="icon" type="image/svg+xml"/>
-
-
-
-<script>try { const t=localStorage.getItem('sam-portfolio-theme'); if(t==='light'||t==='dark') document.documentElement.dataset.theme=t; } catch(e) {}</script><link href="styles.css" rel="stylesheet"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Seyed Abolfazl Mortazavi","url":"https://samortazavi.github.io/","jobTitle":"AI Researcher and Machine Learning Engineer","alumniOf":[{"@type":"CollegeOrUniversity","name":"Sharif University of Technology"},{"@type":"CollegeOrUniversity","name":"Amirkabir University of Technology"}],"worksFor":{"@type":"Organization","name":"Shatel"},"sameAs":["https://github.com/SAMortazavi","https://www.linkedin.com/in/SAMortazavi"]}</script>
-<script defer="" src="script.js"></script>
-<noscript><style>.menu-toggle,.theme-toggle,.command-toggle,.motion-toggle,.copy-email,.project-filters{display:none!important}.primary-nav{display:flex!important;position:static!important;flex-wrap:wrap!important}.site-header{position:static!important;height:auto!important}.header-layout{flex-wrap:wrap!important;padding-block:12px!important}.header-actions{margin-left:0!important}</style></noscript></head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#070c13">
+  <title>Seyed Abolfazl Mortazavi — AI Researcher &amp; ML Engineer</title>
+  <meta name="description" content="Seyed Abolfazl Mortazavi studies gaze decoding from EEG at Sharif University and builds Persian and bilingual speech systems at Shatel. Research, publications, code and CVs.">
+  <meta name="author" content="Seyed Abolfazl Mortazavi">
+  <link rel="canonical" href="https://samortazavi.github.io/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Seyed Abolfazl Mortazavi — AI Researcher &amp; ML Engineer">
+  <meta property="og:description" content="EEG and eye-tracking research at Sharif University. Speech AI in production at Shatel.">
+  <meta property="og:url" content="https://samortazavi.github.io/">
+  <meta property="og:image" content="https://samortazavi.github.io/assets/images/preview.jpg">
+  <meta property="og:image:alt" content="Seyed Abolfazl Mortazavi, AI researcher and machine learning engineer">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>
+    try {
+      const root = document.documentElement;
+      if (localStorage.getItem('sam-portfolio-theme') === 'light') root.dataset.theme = 'light';
+      if (localStorage.getItem('sam-portfolio-motion') === 'reduce') root.classList.add('reduce-motion');
+    } catch {}
+  </script>
+  <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/images/portrait.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="script.js"></script>
+  <script defer src="signals.js"></script>
+  <script type="application/ld+json">
+    {
+      "@context":"https://schema.org",
+      "@type":"Person",
+      "name":"Seyed Abolfazl Mortazavi",
+      "url":"https://samortazavi.github.io/",
+      "image":"https://samortazavi.github.io/assets/images/portrait.webp",
+      "jobTitle":"AI Researcher and Machine Learning Engineer",
+      "worksFor":{"@type":"Organization","name":"Shatel"},
+      "alumniOf":[
+        {"@type":"CollegeOrUniversity","name":"Sharif University of Technology"},
+        {"@type":"CollegeOrUniversity","name":"Amirkabir University of Technology"}
+      ],
+      "knowsAbout":["Speech recognition","EEG","Neural decoding","Machine learning","Computer vision"],
+      "sameAs":["https://github.com/SAMortazavi","https://www.linkedin.com/in/SAMortazavi"]
+    }
+  </script>
+</head>
 <body id="top">
-<a class="skip-link" href="#main">Skip to content</a>
-<div aria-hidden="true" class="reading-progress" id="readingProgress"></div>
-<header class="site-header">
-<div class="wrap header-layout">
-<a aria-label="SAM — Seyed Abolfazl Mortazavi, home" class="brand" href="#top">
-<span class="brand-mark">SAM<span>.</span></span>
-<span class="brand-copy">Seyed Abolfazl<br/>Mortazavi</span>
-</a>
-<nav aria-label="Main navigation" class="primary-nav" id="primaryNav">
-<a href="#research">Research</a>
-<a href="#industry">Industry</a>
-<a href="#recognition">Recognition</a><a href="#publications">Publications</a>
-<a href="#work">Public work</a>
-<a href="#about">About</a>
-<a class="mobile-cv-link" href="Resumes/Seyed_Abolfazl_Mortazavi_Academic_CV.pdf" rel="noopener" target="_blank">Academic CV ↗</a>
-<a class="mobile-cv-link" href="Resumes/Seyed_Abolfazl_Mortazavi_Resume.pdf" rel="noopener" target="_blank">Industry résumé ↗</a>
-</nav>
-<div class="header-actions"><button aria-label="Quick navigation" class="command-toggle" id="commandToggle" title="Quick navigation (Ctrl or Cmd + K)" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 4 4"></path></svg></button>
-<details class="cv-dropdown"><summary>CVs <span aria-hidden="true">⌄</span></summary><div class="cv-dropdown-menu"><a href="Resumes/Seyed_Abolfazl_Mortazavi_Academic_CV.pdf" rel="noopener" target="_blank">Academic CV ↗</a><a href="Resumes/Seyed_Abolfazl_Mortazavi_Resume.pdf" rel="noopener" target="_blank">Industry résumé ↗</a></div></details>
-<button aria-label="Switch to light theme" class="theme-toggle" id="themeToggle" title="Toggle color theme" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></button>
-<a class="nav-contact" href="#contact">Let's talk <span aria-hidden="true">↗</span></a>
-<button aria-controls="primaryNav" aria-expanded="false" aria-label="Open navigation" class="menu-toggle" id="menuToggle" type="button"><span></span><span></span></button>
-</div>
-</div>
-</header>
-<main id="main">
-<!-- 00 / Introduction -->
-<section aria-labelledby="hero-heading" class="hero">
-<div aria-hidden="true" class="hero-grid-bg"></div>
-<div class="wrap hero-layout">
-<div class="hero-main">
-<div class="hero-meta"><span aria-hidden="true" class="pulse-dot"></span> AI RESEARCHER <span class="meta-sep">/</span> MACHINE LEARNING ENGINEER</div>
-<p class="hero-name"><strong>Seyed Abolfazl Mortazavi</strong></p>
-<h1 id="hero-heading">Decoding signals.<br/><span class="display-accent">Engineering intelligence.</span></h1>
-<p class="hero-intro">I connect <strong>neural signal processing</strong> and <strong>applied machine learning</strong> — from experimental EEG research to production speech and conversational AI.</p>
-<div class="hero-ctas"><a class="button button-bright" href="Resumes/Seyed_Abolfazl_Mortazavi_Academic_CV.pdf" rel="noopener" target="_blank">Academic CV <span aria-hidden="true">↗</span></a><a class="button button-line" href="Resumes/Seyed_Abolfazl_Mortazavi_Resume.pdf" rel="noopener" target="_blank">Industry résumé <span aria-hidden="true">↗</span></a><a class="button button-text" href="https://github.com/SAMortazavi" rel="noopener noreferrer" target="_blank">GitHub <span aria-hidden="true">↗</span></a></div><div aria-hidden="true" class="hero-trace"><div class="trace-label"><span>NEURAL SIGNAL / ILLUSTRATION</span><span>01 — 02</span></div><svg preserveaspectratio="none" viewbox="0 0 560 60"><path class="trace-base" d="M0 30H560"></path><polyline class="trace-line" pathLength="1" points="0.0,30.0 2.0,34.1 4.0,36.0 6.0,35.2 8.0,33.2 10.0,32.0 12.0,32.7 14.0,34.3 16.0,34.9 18.0,32.9 20.0,28.8 22.0,24.8 24.0,23.1 26.0,24.2 28.0,26.7 30.0,28.4 32.0,28.1 34.0,26.8 36.0,26.4 38.0,28.4 40.0,32.3 42.0,36.1 44.0,37.6 46.0,36.1 48.0,33.2 50.0,31.0 52.0,30.9 54.0,31.9 56.0,32.3 58.0,30.4 60.0,26.7 62.0,23.2 64.0,22.1 66.0,24.0 68.0,27.4 70.0,30.0 72.0,30.4 74.0,29.5 76.0,29.0 78.0,30.5 80.0,33.9 82.0,37.0 84.0,37.7 86.0,35.6 88.0,32.0 90.0,29.2 92.0,28.6 94.0,29.6 96.0,30.0 98.0,28.5 100.0,25.2 102.0,22.2 104.0,21.8 106.0,24.6 108.0,29.0 110.0,32.7 112.0,33.9 114.0,33.1 116.0,32.1 118.0,32.5 120.0,34.2 122.0,35.6 124.0,35.1 126.0,32.2 128.0,28.6 130.0,26.5 132.0,27.1 134.0,29.5 136.0,31.2 138.0,30.2 140.0,26.5 142.0,22.4 144.0,20.6 146.0,22.5 148.0,27.1 150.0,32.3 152.0,36.0 154.0,37.7 156.0,38.4 158.0,38.8 160.0,38.6 162.0,36.5 164.0,31.5 166.0,24.5 168.0,18.3 170.0,16.3 172.0,19.9 174.0,27.5 176.0,35.2 178.0,39.3 180.0,38.1 182.0,33.0 184.0,26.9 186.0,22.7 188.0,21.5 190.0,22.8 192.0,25.9 194.0,30.5 196.0,36.6 198.0,43.1 200.0,47.8 202.0,47.7 204.0,40.8 206.0,28.5 208.0,15.2 210.0,6.3 212.0,5.5 214.0,12.9 216.0,25.0 218.0,36.6 220.0,44.1 222.0,46.3 224.0,44.1 226.0,39.2 228.0,32.8 230.0,26.0 232.0,20.3 234.0,17.8 236.0,20.1 238.0,27.4 240.0,37.1 242.0,44.6 244.0,46.0 246.0,40.1 248.0,29.3 250.0,18.6 252.0,12.4 254.0,12.5 256.0,17.6 258.0,25.0 260.0,32.1 262.0,37.7 264.0,41.8 266.0,44.1 268.0,43.9 270.0,40.0 272.0,33.0 274.0,25.1 276.0,19.6 278.0,19.0 280.0,22.9 282.0,28.8 284.0,33.0 286.0,33.4 288.0,30.6 290.0,27.1 292.0,25.4 294.0,26.2 296.0,28.4 298.0,30.2 300.0,30.9 302.0,31.3 304.0,32.7 306.0,35.4 308.0,38.1 310.0,38.7 312.0,35.9 314.0,30.5 316.0,25.0 318.0,22.2 320.0,22.8 322.0,25.4 324.0,27.6 326.0,27.9 328.0,26.8 330.0,26.2 332.0,27.8 334.0,31.3 336.0,34.9 338.0,36.4 340.0,35.3 342.0,32.9 344.0,31.3 346.0,31.7 348.0,33.3 350.0,34.0 352.0,32.2 354.0,28.3 356.0,24.2 358.0,22.4 360.0,23.6 362.0,26.4 364.0,28.8 366.0,29.1 368.0,28.1 370.0,27.7 372.0,29.4 374.0,33.0 376.0,36.6 378.0,37.9 380.0,36.3 382.0,32.9 384.0,30.2 386.0,29.6 388.0,30.5 390.0,31.1 392.0,29.6 394.0,26.3 396.0,23.1 398.0,22.1 400.0,24.1 402.0,27.8 404.0,30.8 406.0,31.7 408.0,30.8 410.0,30.1 412.0,31.3 414.0,34.2 416.0,37.0 418.0,37.6 420.0,35.3 422.0,31.2 424.0,27.9 426.0,26.9 428.0,27.9 430.0,28.8 432.0,28.1 434.0,25.7 436.0,23.2 438.0,23.0 440.0,25.6 442.0,29.9 444.0,33.3 446.0,34.3 448.0,33.2 450.0,31.9 452.0,32.2 454.0,34.2 456.0,36.2 458.0,36.1 460.0,33.3 462.0,28.9 464.0,25.4 466.0,24.5 468.0,25.9 470.0,27.6 472.0,27.9 474.0,26.3 476.0,24.7 478.0,25.0 480.0,27.9 482.0,32.3 484.0,35.7 486.0,36.4 488.0,34.7 490.0,32.5 492.0,31.8 494.0,32.9 496.0,34.2 498.0,33.8 500.0,30.9 502.0,26.6 504.0,23.4 506.0,22.9 508.0,25.0 510.0,27.7 512.0,28.9 514.0,28.2 516.0,27.1 518.0,27.5 520.0,30.3 522.0,34.4 524.0,37.3 526.0,37.4 528.0,35.0 530.0,31.8 532.0,30.2 534.0,30.6 536.0,31.6 538.0,31.3 540.0,28.7 542.0,24.9 544.0,22.3 546.0,22.5 548.0,25.4 550.0,28.9 552.0,30.9 554.0,30.8 556.0,29.7 558.0,29.9 560.0,32.2"></polyline></svg></div>
-<div class="affiliations"><span>WORK &amp; EDUCATION</span><p>Shatel <b>·</b> Sharif University of Technology <b>·</b> Amirkabir University of Technology</p></div>
-</div>
-<div class="hero-side">
-<div class="portrait-surround"><span aria-hidden="true" class="portrait-coordinate">01 / PERSON BEHIND THE WORK</span>
-<figure class="portrait-photo"><img alt="Portrait of Seyed Abolfazl Mortazavi outdoors wearing glasses and a white shirt" fetchpriority="high" height="640" src="assets/images/portrait-hero.jpg" width="640"/><figcaption>BASED IN <strong>TEHRAN, IRAN</strong> <span aria-hidden="true" class="tiny-star">✦</span></figcaption></figure>
-<div class="portrait-footnote">SCIENCE <span>↔</span> SYSTEMS</div>
-</div>
-<a aria-label="First place at iAAA 2026 Speaker Identification, see recognition" class="hero-award" href="#recognition"><span aria-hidden="true" class="award-glyph">✳</span><span class="hero-award-text"><small>FEATURED RECOGNITION / NOV 2026</small><strong>1st place · iAAA</strong><span>Speaker Identification — 200+ teams</span></span><span aria-hidden="true" class="award-arrow">↗</span></a>
-</div>
-</div>
-<div class="wrap hero-bottom"><span>01 / HELLO, WORLD</span><a href="#evidence">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></a><span class="hero-id">SAM / 2026</span></div>
-</section>
-<!-- Evidence without exaggeration -->
-<section aria-label="Selected facts and results" class="evidence" id="evidence">
-<div class="wrap evidence-grid">
-<div class="evidence-item"><strong>20</strong><div><b>Research participants</b><span>Out-of-scanner EEG study</span></div></div>
-<div class="evidence-item"><strong>1K<span>+</span></strong><div><b>Calls processed daily</b><span>Production QC at Shatel</span></div></div>
-<div class="evidence-item"><strong>50K<span>+</span></strong><div><b>Hours of speech used</b><span>ASR training workflows</span></div></div>
-<div class="evidence-item"><strong>#1<span>/17</span></strong><div><b>Master's cohort rank</b><span>Sharif University of Technology</span></div></div>
-</div>
-</section>
-<!-- Two connected disciplines -->
-<section aria-labelledby="bridge-title" class="bridge section-pad">
-<div class="wrap">
-<div class="eyebrow-row"><span class="section-num">01 — TWO SIDES, ONE APPROACH</span><span aria-hidden="true" class="line-grow"></span><span class="eyebrow-end">THINK DEEP. BUILD REAL.</span></div>
-<div class="bridge-top"><h2 id="bridge-title">Two disciplines.<br/><em>One approach.</em></h2><p>My work lives on both sides of the equation: investigating neural and multimodal data with scientific rigor, and engineering speech and machine-learning products for actual users.</p></div>
-<div class="bridge-cards">
-<a class="bridge-card bridge-card-research" href="#research"><span class="bridge-index">TRACK / 01</span><div aria-hidden="true" class="bridge-art"><svg preserveaspectratio="none" viewbox="0 0 430 180"><g class="chart-guides"><path d="M0 40H430M0 90H430M0 140H430"></path><path d="M80 0V180M160 0V180M240 0V180M320 0V180M400 0V180"></path></g><path class="chart-wave" d="M0 92h40l7-2 7 8 6-27 8 52 8-40 7 10h33l6-7 8 10 6-45 9 68 8-35 7 8h26l8-4 7 9 9-54 8 86 8-57 8 10h31l8-6 8 13 8-29 9 45 8-26 8 4h38l8-2 7 8 9-36 9 53 7-29 8 2h24"></path><path class="chart-wave chart-wave-2" d="M0 115q40-26 80 0t80 0t80 0t80 0t110 0"></path></svg></div><div class="bridge-card-bottom"><div><span>ACADEMIC RESEARCH</span><h3>Decode the<br/>complexity.</h3><p>EEG · Brain–computer interfaces · Neural decoding</p></div><span aria-hidden="true" class="big-arrow">↗</span></div></a>
-<a class="bridge-card bridge-card-industry" href="#industry"><span class="bridge-index">TRACK / 02</span><div aria-hidden="true" class="bridge-art pipeline-mini"><div><span class="mini-visual-label">RAW INPUT</span><svg viewbox="0 0 100 46"><path d="M0 23h10l5-13 6 26 7-28 6 31 5-16h15l5-7 6 14 7-22 6 27 5-12h17"></path></svg></div><i>→</i><div class="mini-ai-chip"><span>ML</span><small>INFER</small></div><i>→</i><div class="mini-result"><span></span><span></span><span></span><small>INSIGHT</small></div></div><div class="bridge-card-bottom"><div><span>PRODUCTION AI</span><h3>Make intelligence<br/>useful.</h3><p>Speech AI · Vision · Systems at scale</p></div><span aria-hidden="true" class="big-arrow">↗</span></div></a>
-</div>
-</div>
-</section>
-<!-- Research -->
-<section aria-labelledby="research-heading" class="research section-pad" id="research">
-<div class="wrap">
-<div class="eyebrow-row"><span class="section-num">02 — RESEARCH &amp; NEUROENGINEERING</span><span aria-hidden="true" class="line-grow"></span><span class="eyebrow-end">QUESTIONS FIRST. EVIDENCE ALWAYS.</span></div>
-<div class="section-heading"><div><p class="overline">INSIDE THE RESEARCH</p><h2 id="research-heading">Neural signals &amp;<br/><em>computational neuroscience.</em></h2></div><p>Machine learning for physiological signals, grounded in signal processing, statistical reasoning, and clear limits on what the experiments can claim.</p></div>
-<article class="research-feature">
-<div class="research-copy"><span class="tiny-label">FEATURED RESEARCH / M.SC. THESIS</span><h3>Can EEG reveal where we look <em>during fMRI?</em></h3><p>Developed participant-specific gaze classification using EEG, with special attention to the artifacts introduced by simultaneous MRI acquisition and the ocular information important to the task.</p>
-<div class="feature-pills"><span>EEG–fMRI</span><span>Gaze Decoding</span><span>Signal Processing</span><span>Machine Learning</span></div>
-<div class="research-facts"><div><b>20</b><span>Participants in out-of-scanner study</span></div><div><b>1</b><span>Participant in preliminary simultaneous EEG–fMRI analysis</span></div></div>
-<p class="method-note"><span aria-hidden="true">ⓘ</span> Reported performance used within-participant held-out trials; the results do not establish cross-participant or cross-session generalization.</p>
-</div>
-<div aria-label="Illustrative multi-channel EEG waveform diagram, not experimental data" class="research-viz">
-<div class="viz-top"><span>NEURAL SIGNALS / ILLUSTRATIVE DIAGRAM</span><span class="viz-live-dot"></span></div>
-<svg aria-hidden="true" class="eeg-screen" preserveaspectratio="xMidYMid meet" viewbox="0 0 560 350"><defs><pattern height="35" id="eegGrid" patternunits="userSpaceOnUse" width="36"><path d="M36 0H0V35" fill="none" stroke="currentColor" stroke-opacity=".09" stroke-width="1"></path></pattern></defs><rect fill="url(#eegGrid)" height="350" width="560"></rect><g class="eeg-labels"><text x="18" y="52">Fp1</text><text x="18" y="124">Fz</text><text x="18" y="200">Cz</text><text x="18" y="275">Pz</text></g><g class="eeg-lines"><path d="M68 49h35l5-5 6 8 6-29 7 47 8-28 7 8h37l6-5 7 8 8-41 8 67 9-42 8 11h38l7-7 8 13 7-35 8 56 7-32 8 6h40l7-4 7 10 8-25 8 36 8-19 7 3h39l8-4 8 11 8-34 8 45 7-27 8 4h60"></path><path d="M68 121h27l9-5 8 10 8-16 8 24 7-29 8 31 8-15h40l8-6 7 11 8-24 8 40 8-25 8 2h44l8-5 8 9 8-18 8 28 8-14 7 2h40l7-6 8 10 9-29 8 44 9-24 7 4h55"></path><path d="M68 195h26l7-4 8 8 7-14 8 23 7-36 8 42 8-18h43l7-5 9 11 8-32 8 46 8-24 8 3h37l8-7 8 12 8-19 7 26 8-12 8 2h39l9-6 7 11 8-27 8 42 7-23 8 4h59"></path><path d="M68 271h29l8-3 8 5 7-12 8 18 8-22 7 28 8-13h37l8-4 7 7 8-16 8 26 7-14 8 2h43l8-6 8 12 8-29 8 43 8-25 8 4h36l8-5 8 10 8-21 8 34 7-20 8 3h66"></path></g></svg>
-<div class="viz-footer"><span><i></i> SIGNAL PROCESSING</span><span>EEG / TIME-DOMAIN TRACE</span></div>
-</div>
-</article>
-<div class="research-small-grid">
-<article class="research-small"><span class="card-topline">B.SC. THESIS / 2023</span><div aria-hidden="true" class="ring-drawing"><svg viewbox="0 0 190 100"><circle cx="95" cy="50" r="38"></circle><circle cx="95" cy="50" r="25"></circle><circle cx="95" cy="50" r="12"></circle><path d="M9 50h47M134 50h47M95 0v12M95 88v12"></path></svg></div><h3>Age-related SSVEP characteristics</h3><p>Analyzed frequency-dependent steady-state visual evoked potentials, including distributional tests and regression. Interpreted largely non-significant group-level effects cautiously.</p><span class="research-small-foot">EEG / SSVEP / STATISTICAL ANALYSIS</span></article>
-<article class="research-small"><span class="card-topline">RESEARCH CONTRIBUTION / SHARIF</span><div aria-hidden="true" class="brain-nodes"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><h3>Human memory &amp; fMRI research</h3><p>Contributing to experimental task design and adaptation for human memory studies, with support for fMRI acquisition and analysis at Ghazizadeh Lab.</p><span class="research-small-foot">EXPERIMENT DESIGN / fMRI / MEMORY</span></article>
-</div>
-<div class="research-path" aria-label="Selected research path"><span class="tiny-label">RESEARCH PATH</span><ol><li><span>2023 · B.Sc.</span><strong>SSVEP &amp; statistics</strong></li><li><span>2025 · M.Sc.</span><strong>EEG gaze decoding &amp; EEG–fMRI</strong></li><li><span>RESEARCH CONTRIBUTION</span><strong>Human memory &amp; fMRI</strong></li></ol></div>
-</div>
-</section>
-<!-- Industry -->
-<section aria-labelledby="industry-heading" class="industry section-pad" id="industry">
-<div class="wrap">
-<div class="eyebrow-row eyebrow-dark"><span class="section-num">03 — AI THAT SHIPS</span><span aria-hidden="true" class="line-grow"></span><span class="eyebrow-end">BUILT, TESTED, DEPLOYED</span></div>
-<div class="section-heading industry-heading"><div><p class="overline">THE ENGINEERING SIDE</p><h2 id="industry-heading">Applied AI &amp;<br/><em>production systems.</em></h2></div><p>At <strong>Shatel</strong>, I build across the entire machine-learning lifecycle: data curation, experimentation, model evaluation, APIs, integration, and operational analytics.</p></div>
-<article class="industry-feature"><div class="industry-feature-top"><div><span class="industry-overline">FEATURED SYSTEM / END-TO-END OWNERSHIP</span><h3>Call-center quality<br/>intelligence.</h3><p>From raw customer audio to structured quality signals, sentiment, emotion, summaries, and actionable operational reporting.</p></div><div class="industry-number"><strong>1,000<span>+</span></strong><p>calls processed<br/>every day</p></div></div>
-<div aria-label="Call-center AI system processing stages" class="production-flow"><div class="flow-step"><span>01 / INPUT</span><div aria-hidden="true" class="flow-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><strong>Raw call audio</strong></div><span aria-hidden="true" class="flow-join">→</span><div class="flow-step"><span>02 / INTELLIGENCE</span><div class="flow-chips"><i>VAD</i><i>ASR</i><i>LLM</i></div><strong>Speech + language</strong></div><span aria-hidden="true" class="flow-join">→</span><div class="flow-step"><span>03 / OUTPUT</span><div aria-hidden="true" class="flow-output"><i></i><i></i><i></i></div><strong>Quality insights</strong></div></div>
-<div class="industry-feature-bottom"><span>IN PRODUCTION AT SHATEL</span><span>Speech recognition · Emotion · Transcript analytics · Reporting</span></div>
-</article>
-<div class="industry-cards">
-<article class="industry-card"><div class="industry-card-header"><span>01 / SPEECH INTELLIGENCE</span><span aria-hidden="true">↗</span></div><h3>Large-scale ASR</h3><p>Persian and bilingual speech recognition, with large-scale training-data preparation, evaluation, and noisy-call robustness analysis.</p><div class="industry-card-measure"><strong>2.97%</strong><span>Persian WER<br/>on evaluated speech</span></div><div class="industry-card-foot">4.02% Persian WER in bilingual evaluation<br/>8.02% WER on evaluated noisy call-center audio<br/>1.96% English WER on LibriSpeech test-clean</div></article>
-<article class="industry-card"><div class="industry-card-header"><span>02 / DOCUMENT AI</span><span aria-hidden="true">↗</span></div><h3>Multilingual OCR</h3><p>Document preprocessing, image enhancement, text localization, and API delivery for Persian, Arabic, and English.</p><div class="industry-card-measure"><strong>&gt;97%</strong><span>F1 score<br/>on text localization</span></div><div class="industry-card-foot">Text localization, not full-document accuracy</div></article>
-<article class="industry-card"><div class="industry-card-header"><span>03 / SPEECH EMOTION</span><span aria-hidden="true">↗</span></div><h3>Emotion recognition</h3><p>Developed a six-class acoustic emotion component adapted to challenging call-center audio conditions.</p><div class="industry-card-measure"><strong>87%</strong><span>Macro-F1<br/>on evaluated data</span></div><div class="industry-card-foot">Six emotion classes · noisy speech</div></article>
-<article class="industry-card"><div class="industry-card-header"><span>04 / AUDIO SECURITY</span><span aria-hidden="true">↗</span></div><h3>Speech watermarking</h3><p>Built a 16-bit watermarking pipeline for synthesized speech, tested under cropping, noise, resampling, compression and pitch/speed changes.</p><div class="industry-card-measure"><strong>&lt;1%</strong><span>Mean BER<br/>across tested perturbations</span></div><div class="industry-card-foot">Clean-audio BER: 0 in evaluation</div></article>
-</div>
-<p class="industry-disclaimer">All technical results refer to their respective evaluated datasets or tested conditions. Internal datasets and proprietary implementations are not disclosed.</p>
-</div>
-</section>
-<!-- Honors -->
-<section aria-labelledby="recognition-heading" class="recognition section-pad" id="recognition"><div class="wrap">
-<div class="eyebrow-row"><span class="section-num">04 — RECOGNITION</span><span aria-hidden="true" class="line-grow"></span><span class="eyebrow-end">A FEW MILESTONES</span></div>
-<div class="recognition-grid"><div class="recognition-main"><span class="recognition-kicker">3RD IRAN ANNUAL ARTIFICIAL INTELLIGENCE AWARD / 2026</span><div aria-hidden="true" class="recognition-graphic"><svg viewbox="0 0 210 210"><circle cx="105" cy="105" r="91"></circle><circle cx="105" cy="105" r="74"></circle><path d="M105 8v24m0 146v24M8 105h24m146 0h24M36 36l18 18m102 102 18 18M36 174l18-18m102-102 18-18"></path></svg><span>01</span></div><h2 id="recognition-heading">First place.<br/><em>200+ teams.</em></h2><p>Speaker Identification Challenge · Results announced November 1, 2026.</p></div>
-<div class="recognition-side"><h3>Academic excellence,<br/>across two degrees.</h3><div class="rank-item"><span>01 / MASTER'S</span><strong>#1 <i>of</i> 17</strong><p>Electrical Engineering (Bioelectric)<br/>Sharif University of Technology</p></div><div class="rank-item"><span>02 / BACHELOR'S</span><strong>#1 <i>of</i> 121</strong><p>Biomedical Engineering (Bioelectric)<br/>Amirkabir University of Technology</p></div><div class="recognition-note"><span aria-hidden="true">✦</span>  Both bachelor's and master's theses received a grade of 20/20.</div></div></div>
-</div></section>
-<!-- Publications -->
-<section aria-labelledby="publications-heading" class="publications section-pad" id="publications"><div class="wrap"><div class="eyebrow-row"><span class="section-num">05 — PUBLICATIONS</span><span aria-hidden="true" class="line-grow"></span><span class="eyebrow-end">PUBLISHED &amp; ONGOING WORK</span></div>
-<div class="section-heading"><div><p class="overline">PAPERS &amp; IDEAS</p><h2 id="publications-heading">Papers &amp;<br/><em>publications.</em></h2></div><p>Published conference research and ongoing work in speech and conversational AI.</p></div>
-<div class="pub-list"><article class="pub-row"><span class="pub-num">P/01</span><div><span class="pub-type">SPOKEN DIALOGUE SYSTEMS</span><h3>ZiCall: A Cascaded Persian Spoken Dialogue System for Intelligent Contact Centers</h3><p>2026 17th International Conference on Information and Knowledge Technology (IKT) · IEEE</p><span class="paper-id">IEEE eCF Paper ID: 1085</span></div><span class="review-status published-status"><i aria-hidden="true"></i> PUBLISHED</span></article><article class="pub-row"><span class="pub-num">P/02</span><div><span class="pub-type">SPEECH / TURN-TAKING</span><h3>Beyond Silence: Persian End-of-Turn Detection Using Textual and Voice Activity Cues</h3><p>Submitted to ABMIR, Yazd University.</p></div><span class="review-status"><i></i> UNDER REVIEW</span></article></div>
-</div></section>
-<!-- Selected public work -->
-<section aria-labelledby="work-heading" class="work section-pad" id="work"><div class="wrap"><div class="eyebrow-row"><span class="section-num">06 — OPEN-SOURCE WORK</span><span aria-hidden="true" class="line-grow"></span><span class="eyebrow-end">PUBLIC CODE, REAL CURIOSITY</span></div>
-<div class="section-heading"><div><p class="overline">A FEW THINGS YOU CAN INSPECT</p><h2 id="work-heading">Selected<br/><em>public projects.</em></h2></div><p>The projects shown here are selected public repositories from academic work and personal experimentation. Many of my more advanced research and production AI projects remain private because they involve proprietary systems, employer or client data, and confidentiality obligations. <a href="mailto:Seyyed79Abolfazl@gmail.com?subject=Private%20project%20portfolio%20inquiry">Contact me</a> to request a closer look; I can share approved demos, technical details, or additional project materials where permitted.</p></div>
-<div aria-label="Filter projects" class="project-filters" role="group"><button aria-pressed="true" class="project-filter active" data-filter="all" type="button">All work</button><button aria-pressed="false" class="project-filter" data-filter="research" type="button">Neural / Research</button><button aria-pressed="false" class="project-filter" data-filter="speech" type="button">Speech</button><button aria-pressed="false" class="project-filter" data-filter="vision" type="button">Computer vision</button></div><p aria-live="polite" class="sr-only" id="filterStatus" role="status"></p>
-<div class="project-grid">
-<a class="project-card" data-tags="research" href="https://github.com/SAMortazavi/EEG-Signal-Processing" rel="noopener noreferrer" target="_blank"><div aria-hidden="true" class="project-art project-art-eeg"><span class="art-sequence">S01 / EEG</span><svg preserveaspectratio="none" viewbox="0 0 360 130"><path d="M0 70h32l8-8 7 17 8-48 8 78 8-45 8 6h26l8-5 8 13 8-37 8 58 8-32 8 3h30l8-5 8 9 8-46 8 80 8-48 8 7h30l8-8 8 15 8-38 8 60 8-34 8 4h33"></path></svg></div><div class="project-info"><span>EEG / SCIENTIFIC COMPUTING <i aria-hidden="true">↗</i></span><h3>EEG Signal Processing</h3><p>Neural-data quality assessment, preprocessing, and signal-analysis workflows.</p></div></a>
-<a class="project-card" data-tags="speech" href="https://github.com/SAMortazavi/Speech-Enhancement-Algorithm" rel="noopener noreferrer" target="_blank"><div aria-hidden="true" class="project-art project-art-speech"><span class="art-sequence">S02 / SPEECH</span><div class="bar-spectrum"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="project-info"><span>AUDIO / DSP <i aria-hidden="true">↗</i></span><h3>Speech Enhancement</h3><p>MATLAB implementation of a published speech-enhancement and noise-reduction method.</p></div></a>
-<a class="project-card" data-tags="vision" href="https://github.com/SAMortazavi/Computational-Intelligence" rel="noopener noreferrer" target="_blank"><div aria-hidden="true" class="project-art project-art-vision"><span class="art-sequence">S03 / VISION</span><div class="vision-tiles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="project-info"><span>DEEP LEARNING / PYTORCH <i aria-hidden="true">↗</i></span><h3>Image Classification</h3><p>Reproducible experiments reaching 98.37% accuracy on a project-specific dataset.</p></div></a>
-<a class="project-card" data-tags="vision research" href="https://github.com/SAMortazavi/Medical-Image-Analysis-and-Processing" rel="noopener noreferrer" target="_blank"><div aria-hidden="true" class="project-art project-art-medical"><span class="art-sequence">S04 / MEDICAL</span><div class="medical-slices"><i></i><i></i><i></i></div></div><div class="project-info"><span>MEDICAL IMAGING <i aria-hidden="true">↗</i></span><h3>Medical Image Analysis</h3><p>Graduate-level medical image analysis and processing coursework, 494/500 total.</p></div></a>
-</div>
-<a class="all-work-link" href="https://github.com/SAMortazavi?tab=repositories" rel="noopener noreferrer" target="_blank">Explore all public repositories <span aria-hidden="true">↗</span></a>
-</div></section>
-<!-- Story, education and mentorship -->
-<section aria-labelledby="about-heading" class="about section-pad" id="about"><div class="wrap"><div class="eyebrow-row"><span class="section-num">07 — THE PERSON &amp; THE PATH</span><span aria-hidden="true" class="line-grow"></span><span class="eyebrow-end">THINK / TEACH / BUILD</span></div>
-<div class="about-top"><div class="about-photo"><img alt="Seyed Abolfazl Mortazavi in blue graduation robes at university" height="640" loading="lazy" src="assets/images/graduation.jpg" width="640"/><span>ACADEMIC JOURNEY / 2019—2025</span></div><div class="about-body"><p class="overline">ENGINEERING, WITH A RESEARCH MINDSET</p><h2 id="about-heading">Education &amp;<br/><em>research community.</em></h2><p>My background combines biomedical engineering, electrical engineering, computational neuroscience, and applied machine learning. I care about the path from experimental question to reliable result — and from tested model to useful system.</p><div class="about-cv-links"><a class="button button-bright" href="Resumes/Seyed_Abolfazl_Mortazavi_Academic_CV.pdf" rel="noopener" target="_blank">Academic CV <span aria-hidden="true">↗</span></a><a class="button button-line" href="Resumes/Seyed_Abolfazl_Mortazavi_Resume.pdf" rel="noopener" target="_blank">Industry résumé <span aria-hidden="true">↗</span></a></div></div></div>
-<div class="about-details"><div class="education-block"><div class="block-heading"><span>ACADEMIC FOUNDATION</span><h3>Education &amp; experience</h3></div><div class="edu-item"><span>2023 — 2025</span><div><h4>M.Sc. · Electrical Engineering (Bioelectric)</h4><p>Sharif University of Technology</p><small>Rank 1 / 17 · GPA 19.02 / 20 · Thesis 20 / 20</small></div></div><div class="edu-item"><span>2019 — 2023</span><div><h4>B.Sc. · Biomedical Engineering (Bioelectric)</h4><p>Amirkabir University of Technology</p><small>Rank 1 / 121 · GPA 19.07 / 20</small></div></div><div class="edu-item"><span>ADDITIONAL</span><div><h4>Electrical Engineering (Telecommunications)</h4><p>Additional undergraduate coursework at Amirkabir; second degree not completed.</p><small>Coursework GPA 19.38 / 20 · Rank 1 / 132</small></div></div><div class="edu-item"><span>2025 — NOW</span><div><h4>AI Researcher · Speech Team</h4><p>Shatel · Speech, document and conversational AI</p></div></div></div>
-<div class="mentoring-block"><div class="block-heading"><span>RESEARCH COMMUNITY</span><h3>Mentoring &amp; teaching</h3></div><div class="mentor-hero"><strong>11</strong><span>students mentored<br/>in total</span></div><p>Currently mentoring <strong>8 students</strong> — 1 B.Sc., 6 M.Sc. and 1 Ph.D. — while three completed B.Sc. theses received grades of <strong>20/20, 19/20 and 20/20</strong>.</p><div class="mentor-divider"></div><span class="tiny-label">TEACHING ASSISTANTSHIPS</span><ul class="ta-list"><li>Machine Learning <span>Sharif</span></li><li>Neural Modeling <span>Sharif</span></li><li>Blind Source Separation <span>Amirkabir</span></li><li>Engineering Mathematics <span>Amirkabir</span></li></ul></div></div>
-<div class="skills-strip"><span>TOOLS IN PRACTICE</span><p>Python <i>·</i> PyTorch <i>·</i> MATLAB <i>·</i> Scikit-learn <i>·</i> EEG / MNE <i>·</i> AFNI <i>·</i> FastAPI <i>·</i> Docker <i>·</i> MLflow <i>·</i> OpenCV</p></div>
-</div></section>
-<!-- Contact -->
-<section aria-labelledby="contact-heading" class="contact section-pad" id="contact"><div class="wrap contact-grid"><div class="contact-content"><span class="section-num">08 — CONNECT &amp; COLLABORATE</span><h2 id="contact-heading">Research, engineering<br/><em>&amp; collaboration.</em></h2><p>Open to PhD research conversations, scientific collaborations, and impactful AI/ML research and engineering opportunities.</p><a class="email-link" href="mailto:Seyyed79Abolfazl@gmail.com">Seyyed79Abolfazl@gmail.com <span aria-hidden="true">↗</span></a><div class="copy-row"><button class="copy-email" id="copyEmail" type="button">Copy email <span aria-hidden="true">⧉</span></button><span aria-live="polite" id="copyFeedback" role="status"></span></div><div class="contact-social"><a href="https://github.com/SAMortazavi" rel="noopener noreferrer" target="_blank">GitHub ↗</a><a href="https://www.linkedin.com/in/SAMortazavi" rel="noopener noreferrer" target="_blank">LinkedIn ↗</a><a href="Resumes/Seyed_Abolfazl_Mortazavi_Academic_CV.pdf" rel="noopener" target="_blank">Academic CV ↗</a><a href="Resumes/Seyed_Abolfazl_Mortazavi_Resume.pdf" rel="noopener" target="_blank">Industry résumé ↗</a></div></div><div class="contact-image"><img alt="Seyed Abolfazl Mortazavi smiling outdoors" height="640" loading="lazy" src="assets/images/portrait-contact.jpg" width="640"/><span>STILL CURIOUS. ALWAYS BUILDING.</span></div></div></section>
-</main>
-<footer class="site-footer"><div class="wrap footer-layout"><a class="footer-brand" href="#top">SAM<span>.</span></a><span>© <span id="currentYear">2026</span> Seyed Abolfazl Mortazavi</span><button aria-pressed="false" class="motion-toggle" id="motionToggle" type="button">Reduce motion</button><a href="#top">Back to top ↑</a></div></footer>
-<dialog aria-labelledby="commandTitle" class="command-dialog" id="commandDialog"><div class="command-inner"><div class="command-head"><h2 id="commandTitle">Quick navigation</h2><button aria-label="Close quick navigation" id="commandClose" type="button">×</button></div><label class="sr-only" for="commandInput">Search destinations</label><input autocomplete="off" id="commandInput" placeholder="Search sections, CVs, links…" type="search"/><div class="command-links" id="commandLinks"></div><p class="command-hint">Enter to open · Esc to close</p></div></dialog></body>
+  <a class="skip" href="#main">Skip to content</a>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="0" height="0">
+    <symbol id="i-ne" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 21V3m-8 8 8-8 8 8"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.6" cy="10.6" r="7.5"/><path d="m16.2 16.2 5 5"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 1v2.2m0 17.6V23M1 12h2.2m17.6 0H23M4.2 4.2l1.6 1.6m12.4 12.4 1.6 1.6M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.9 14.6A9.1 9.1 0 0 1 9.4 3.1a9.1 9.1 0 1 0 11.5 11.5Z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 5v14l12-7Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path stroke-width="3" d="M8.5 5.5v13m7-13v13"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5.3-8 12-8 12S4 15.3 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.75"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.4"/><path d="M14.8 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 8 6.4a1.7 1.7 0 0 0 2 0L21 6"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .7a11.5 11.5 0 0 0-3.63 22.42c.58.1.79-.25.79-.55v-2.14c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.7 0-1.25.45-2.28 1.18-3.09-.12-.29-.51-1.45.12-3.04 0 0 .96-.31 3.16 1.18A11 11 0 0 1 12 6.26c.98 0 1.96.13 2.87.38 2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.75.12 3.04.74.81 1.18 1.84 1.18 3.1 0 4.42-2.7 5.39-5.26 5.68.42.36.78 1.05.78 2.13v3.16c0 .31.2.66.79.55A11.5 11.5 0 0 0 12 .7Z"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M3.3 1.6h17.4c1 0 1.7.7 1.7 1.7v17.4c0 1-.7 1.7-1.7 1.7H3.3c-1 0-1.7-.7-1.7-1.7V3.3c0-1 .7-1.7 1.7-1.7Zm1.3 4.7a1.8 1.8 0 1 0 3.6 0 1.8 1.8 0 0 0-3.6 0Zm.2 3.1h3.1v10H4.8Zm5.1 0h3v1.4c.5-.9 1.5-1.7 3-1.7 3.2 0 3.7 2 3.7 4.8v5.5h-3.1v-5c0-1.2-.1-2.7-1.7-2.7-1.7 0-1.8 1.3-1.8 2.6v5.1H9.9Z"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 32 24"><path stroke-width="2.2" d="M1 10v4m5-7v10m5-15v20m5-16v12m5-14v16m5-12v8m5-6v4"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 32 32"><path d="m2 12 14-7 14 7-14 7Zm5 3v7q9 7 18 0v-7m4-2v9"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 32 32"><rect x="11" y="3" width="10" height="18" rx="5"/><path d="M6 15a10 10 0 0 0 20 0M16 25v4m-5 0h10M17 8h4m-4 4h4"/></symbol>
+    <symbol id="i-call" viewBox="0 0 32 32"><path d="M5 19v-4a11 11 0 1 1 22 0v5m-18-5h1v9H8a3 3 0 0 1-3-3v-3a3 3 0 0 1 3-3Zm14 0h-1v9h2a3 3 0 0 0 3-3v-3a3 3 0 0 0-3-3ZM24 24q0 4-5 4h-3"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 32 32"><path d="M8 4h16v6c0 7-4 11-8 11s-8-4-8-11ZM8 7H3c0 5 2 9 6.5 9M24 7h5c0 5-2 9-6.5 9M16 21v5m-6 2h12"/></symbol>
+  </svg>
+
+  <header id="siteHeader">
+    <div class="wrap header-inner">
+      <a class="logo" aria-label="SAM — Home" href="#top">SAM<span>.</span></a>
+      <nav aria-label="Main" id="mainNav">
+        <a href="#top" aria-current="location">Overview</a>
+        <a href="#research">Research</a>
+        <a href="#industry">Industry</a>
+        <a href="#publications">Publications</a>
+        <a href="#work">Projects</a>
+        <a href="#about">About</a>
+        <a href="#recognition" class="compact-only">Recognition</a>
+        <a href="#contact" class="compact-only">Contact</a>
+        <a class="compact-only cv" href="Resumes/Seyed_Abolfazl_Mortazavi_Academic_CV.pdf" target="_blank" rel="noopener">Academic CV <svg class="icon" aria-hidden="true"><use href="#i-ne"/></svg></a>
+        <a class="compact-only cv" href="Resumes/Seyed_Abolfazl_Mortazavi_Resume.pdf" target="_blank" rel="noopener">Industry résumé <svg class="icon" aria-hidden="true"><use href="#i-ne"/></svg></a>
+      </nav>
+      <div class="actions">
+        <button class="round js-only" id="openSearch" aria-label="Quick navigation" title="Quick navigation (Ctrl or Cmd + K)" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></button>
+        <button class="round js-only" id="theme" aria-label="Switch to light theme"><svg class="icon sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="icon moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+        <a href="#contact" class="btn contact-btn">Get in touch <svg class="icon" aria-hidden="true"><use href="#i-ne"/></svg></a>
+        <button class="round js-only" id="menu" aria-label="Open menu" aria-controls="mainNav" aria-expanded="false"><span></span><span></span></button>
+      </div>
+    </div>
+    <div id="progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="name">
+      <div class="visual">
+        <div class="atmosphere"></div>
+        <div class="portrait">
+          <img src="assets/images/portrait.webp" alt="Seyed Abolfazl Mortazavi" width="1024" height="1536" fetchpriority="high">
+        </div>
+        <canvas aria-hidden="true" id="field"></canvas>
+      </div>
+      <div class="wrap hero-inner">
+        <div class="intro">
+          <p class="kicker role"><svg class="icon" aria-hidden="true"><use href="#i-wave"/></svg> AI Researcher <span></span> ML Engineer</p>
+          <h1 id="name">Seyed Abolfazl<br><em>Mortazavi</em></h1>
+          <p class="lede">I use EEG to study where people look. At&nbsp;Shatel, I build speech AI for Persian and English.</p>
+          <div class="cv-pair">
+            <a class="btn primary" href="Resumes/Seyed_Abolfazl_Mortazavi_Academic_CV.pdf" target="_blank" rel="noopener">Academic CV <svg class="icon" aria-hidden="true"><use href="#i-ne"/></svg></a>
+            <a class="btn" href="Resumes/Seyed_Abolfazl_Mortazavi_Resume.pdf" target="_blank" rel="noopener">Industry résumé <svg class="icon" aria-hidden="true"><use href="#i-ne"/></svg></a>
+          </div>
+          <div class="socials">
+            <a class="round" href="https://github.com/SAMortazavi" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a>
+            <a class="round" href="https://www.linkedin.com/in/SAMortazavi" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></a>
+            <a class="round" href="mailto:Seyyed79Abolfazl@gmail.com" aria-label="Email Seyed Abolfazl Mortazavi" title="Email"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></a>
+            <span class="place"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Tehran, Iran</span>
+          </div>
+        </div>
+        <button class="motion round js-only" aria-label="Pause animations" title="Pause animations">
+          <svg class="icon pause" aria-hidden="true"><use href="#i-pause"/></svg>
+          <svg class="icon play" aria-hidden="true"><use href="#i-play"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <section class="facts" aria-label="Career highlights" id="evidence">
+      <div class="wrap">
+        <a href="#recognition"><svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg><div><strong>1st place</strong><small>iAAA 2026 · 200+ teams</small></div></a>
+        <a href="#industry"><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg><div><strong>50K+ hours</strong><small>Speech training data</small></div></a>
+        <a href="#industry"><svg class="icon" aria-hidden="true"><use href="#i-call"/></svg><div><strong>1,000+ calls</strong><small>Daily at Shatel</small></div></a>
+        <a href="#about"><svg class="icon" aria-hidden="true"><use href="#i-cap"/></svg><div><strong>1st of 17</strong><small>M.Sc. rank at Sharif</small></div></a>
+      </div>
+    </section>
+
+    <section class="chapter research" id="research" aria-labelledby="research-title">
+      <div class="wrap">
+        <div class="chapter-head">
+          <p class="kicker"><span>01</span> Research</p>
+          <a class="text-link" href="Resumes/Seyed_Abolfazl_Mortazavi_Academic_CV.pdf" target="_blank" rel="noopener noreferrer">Academic CV <svg class="icon" aria-hidden="true"><use href="#i-ne"/></svg></a>
+        </div>
+        <div class="research-grid">
+          <div class="story" data-reveal>
+            <h2 id="research-title">Decoding gaze <br>from <em>EEG signals</em></h2>
+            <p>Can brain recordings tell us where someone is looking inside an MRI scanner? For my master’s thesis at Sharif, I trained a separate gaze classifier for each participant.</p>
+            <p>I recorded EEG from 20 people outside the scanner. The first simultaneous EEG–fMRI analysis involved one participant. After my defense, I expanded the in-scanner cohort to five.</p>
+            <details>
+              <summary>Experimental methods <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+              <div>
+                <p>I programmed the visual tasks and worked with an EyeLink 1000 Plus. In the scanner, I reduced gradient and cardiac artifacts while preserving the eye movement signals needed for gaze decoding.</p>
+                <p>I compared SVM, k-nearest neighbors, random forests and XGBoost using temporal features, Hjorth parameters and spectral power.</p>
+              </div>
+            </details>
+          </div>
+          <figure class="scope" data-reveal>
+            <figcaption class="scope-title">Out-of-scanner EEG <span>20 participants</span></figcaption>
+            <div class="task-switch js-only" role="group" aria-label="Viewing task">
+              <button data-task="0" aria-pressed="false">Passive</button>
+              <button data-task="1" aria-pressed="true">3 directions</button>
+              <button data-task="2" aria-pressed="false">5 directions</button>
+            </div>
+            <div class="readout">
+              <div class="scope-result js-only" role="status"><strong id="score">94%</strong><span>Best mean accuracy<br><span id="task">3 gaze directions</span></span></div>
+              <noscript><p>Best mean accuracy was 99% for passive viewing, 94% for three directions and about 86% for five directions.</p></noscript>
+              <div class="targets" aria-hidden="true" data-count="3"><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="scope-graph js-only" aria-hidden="true">
+              <div><span>Fp1</span><span>Fz</span><span>Cz</span><span>Pz</span></div>
+              <svg id="traces" viewBox="0 0 480 156" preserveAspectRatio="none"><path/><path/><path/><path/></svg>
+            </div>
+            <p class="illustration js-only">Illustrative traces</p>
+            <p class="limit">I tested each model on held-out trials from the same person. These results don’t establish performance on new people or sessions.</p>
+          </figure>
+        </div>
+        <div class="research-more" data-reveal>
+          <article>
+            <p class="meta">2024–present &nbsp; / &nbsp; Ghazizadeh Lab, Sharif</p>
+            <h3>Human memory and fMRI</h3>
+            <p>I adapt behavioral tasks for memory experiments and help acquire, preprocess and analyze fMRI data.</p>
+          </article>
+          <article>
+            <p class="meta">2022–2023 &nbsp; / &nbsp; B.Sc. thesis, Amirkabir</p>
+            <h3>Age and visual responses</h3>
+            <p>I used regression and statistical tests to study how SSVEP responses varied with age and stimulation frequency. Most differences between age groups were statistically insignificant.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter tinted" id="industry" aria-labelledby="industry-title">
+      <div class="wrap">
+        <div class="chapter-head">
+          <p class="kicker"><span>02</span> Industry</p>
+          <a class="text-link" href="Resumes/Seyed_Abolfazl_Mortazavi_Resume.pdf" target="_blank" rel="noopener noreferrer">Industry résumé <svg class="icon" aria-hidden="true"><use href="#i-ne"/></svg></a>
+        </div>
+        <div class="industry-lead" data-reveal>
+          <div class="story">
+            <h2 id="industry-title">Speech AI <em>at Shatel</em></h2>
+            <p>I built a quality control system that analyzes more than 1,000 calls a day. It transcribes conversations, identifies emotion and sentiment, and summarizes each call for the operations team.</p>
+            <p class="meta">AI Researcher &amp; Data Scientist &nbsp; / &nbsp; Jan 2025–present</p>
+          </div>
+          <figure class="voice">
+            <svg class="js-only" viewBox="0 0 480 150" preserveAspectRatio="none" id="spectrum" aria-hidden="true"></svg>
+            <figcaption><span>Call audio</span><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg><span>Speech recognition</span><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg><span>Quality reports</span></figcaption>
+          </figure>
+        </div>
+        <div class="industry-grid">
+          <article class="wer" data-reveal>
+            <h3>Speech recognition</h3>
+            <p>I prepared roughly 50,000 hours of speech for training and evaluated recognition errors across four conditions.</p>
+            <table>
+              <caption class="sr-only">Word error rate by evaluation condition</caption>
+              <thead><tr><th scope="col">Evaluation set</th><th scope="col"><abbr title="Word error rate">WER</abbr></th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Persian speech</th><td>2.97%</td></tr>
+                <tr><th scope="row">Noisy call-center audio</th><td>8.02%</td></tr>
+                <tr><th scope="row">Persian in bilingual evaluation</th><td>4.02%</td></tr>
+                <tr><th scope="row">English on LibriSpeech test-clean</th><td>1.96%</td></tr>
+              </tbody>
+            </table>
+            <p class="fine">WER measures word errors relative to the reference transcript. Each row uses a different evaluation set.</p>
+          </article>
+          <article class="systems" data-reveal>
+            <h3>Other systems I built</h3>
+            <details open>
+              <summary>Speech emotion recognition <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+              <div><p>The model distinguishes six emotions in noisy calls. It reached <strong>87% macro-F1</strong> on an evaluation split that allowed the same speakers to appear in training and testing.</p></div>
+            </details>
+            <details>
+              <summary>Multilingual document OCR <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+              <div><p>I built image enhancement, text localization and FastAPI services for Persian, Arabic and English documents. The <strong>F1 score above 97%</strong> measures how well the system locates text regions. Reading the text is a separate task.</p></div>
+            </details>
+            <details>
+              <summary>Synthetic speech watermarking <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+              <div><p>I embedded 16 bits in synthesized speech. The bit error rate was <strong>zero on clean audio</strong> and averaged <strong>under 1%</strong> across the tested changes to noise, cropping, compression, sample rate, pitch and speed.</p></div>
+            </details>
+            <details>
+              <summary>End-of-turn detection <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+              <div><p>I developed a workflow that uses the transcript and voice activity to identify when a caller has finished speaking. I worked on dataset preparation, evaluation and integration.</p></div>
+            </details>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="publications" aria-labelledby="papers-title">
+      <div class="wrap">
+        <div class="chapter-head"><p class="kicker"><span>03</span> Publications</p></div>
+        <h2 id="papers-title" data-reveal>Papers &amp; <em>manuscripts</em></h2>
+        <div class="papers">
+          <article data-reveal>
+            <span class="status published">Published</span>
+            <div>
+              <h3>ZiCall: A Cascaded Persian Spoken Dialogue System for Intelligent Contact Centers</h3>
+              <p>2026 17th International Conference on Information and Knowledge Technology (IKT) · IEEE</p>
+              <p class="fine">IEEE eCF Paper ID 1085</p>
+            </div>
+            <button type="button" class="copy-title js-only" aria-label="Copy title of ZiCall"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy title</span></button>
+          </article>
+          <article data-reveal>
+            <span class="status">Under review</span>
+            <div>
+              <h3>Beyond Silence: Persian End-of-Turn Detection Using Textual and Voice Activity Cues</h3>
+              <p>Submitted to ABMIR, Yazd University</p>
+            </div>
+            <button type="button" class="copy-title js-only" aria-label="Copy title of Beyond Silence"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy title</span></button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter tinted" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <div class="chapter-head">
+          <p class="kicker"><span>04</span> Projects</p>
+          <a class="text-link" href="https://github.com/SAMortazavi?tab=repositories" target="_blank" rel="noopener noreferrer">All repositories <svg class="icon" aria-hidden="true"><use href="#i-ne"/></svg></a>
+        </div>
+        <div class="work-head" data-reveal>
+          <h2 id="work-title">Selected <em>public work</em></h2>
+          <div class="filters js-only" role="group" aria-label="Filter projects">
+            <button aria-pressed="true" data-filter="all">All</button>
+            <button aria-pressed="false" data-filter="neural">Neuroscience</button>
+            <button aria-pressed="false" data-filter="signals">Signals</button>
+            <button aria-pressed="false" data-filter="vision">Vision</button>
+          </div>
+        </div>
+        <p id="filterStatus" class="sr-only" role="status"></p>
+        <div class="projects">
+          <a class="project" href="https://github.com/SAMortazavi/EEG-Signal-Processing" target="_blank" rel="noopener noreferrer" data-tags="neural signals" data-reveal>
+            <div class="art"><img src="assets/projects/cortex.webp" width="840" height="462" loading="lazy" decoding="async" alt=""></div>
+            <div class="project-body">
+              <div class="meta">MATLAB · BCI <svg class="icon" aria-hidden="true"><use href="#i-ne"/></svg></div>
+              <h3>EEG signal processing</h3>
+              <p>I removed artifacts with PCA and ICA, classified trials with common spatial patterns and compared methods for locating brain sources.</p>
+            </div>
+          </a>
+          <a class="project" href="https://github.com/SAMortazavi/Speech-Enhancement-Algorithm" target="_blank" rel="noopener noreferrer" data-tags="signals" data-reveal>
+            <div class="art"><img src="assets/projects/speech.webp" width="840" height="462" loading="lazy" decoding="async" alt=""></div>
+            <div class="project-body">
+              <div class="meta">MATLAB · Audio <svg class="icon" aria-hidden="true"><use href="#i-ne"/></svg></div>
+              <h3>Speech enhancement</h3>
+              <p>I added white noise to clean speech and used spectral subtraction and wavelet thresholding to recover the original voice.</p>
+            </div>
+          </a>
+          <a class="project" href="https://github.com/SAMortazavi/Simple-VIT" target="_blank" rel="noopener noreferrer" data-tags="vision" data-reveal>
+            <div class="art"><img src="assets/projects/patches.webp" width="840" height="462" loading="lazy" decoding="async" alt=""></div>
+            <div class="project-body">
+              <div class="meta">PyTorch · CIFAR-10 <svg class="icon" aria-hidden="true"><use href="#i-ne"/></svg></div>
+              <h3>Vision Transformer</h3>
+              <p>I implemented patch embeddings, multi-head self-attention and transformer blocks from scratch to classify CIFAR-10 images.</p>
+            </div>
+          </a>
+          <a class="project" href="https://github.com/SAMortazavi/Medical-Image-Analysis-and-Processing" target="_blank" rel="noopener noreferrer" data-tags="vision" data-reveal>
+            <div class="art"><img src="assets/projects/slices.webp" width="840" height="462" loading="lazy" decoding="async" alt=""></div>
+            <div class="project-body">
+              <div class="meta">Python · MATLAB <svg class="icon" aria-hidden="true"><use href="#i-ne"/></svg></div>
+              <h3>Medical image analysis</h3>
+              <p>I compared diffusion filters for noisy images using SSIM and NIQE. The full graduate assignment series earned 494 out of 500.</p>
+            </div>
+          </a>
+          <a class="project" href="https://github.com/SAMortazavi/Modulation-Recognition" target="_blank" rel="noopener noreferrer" data-tags="signals" data-reveal>
+            <div class="art"><img src="assets/projects/modulation.webp" width="840" height="462" loading="lazy" decoding="async" alt=""></div>
+            <div class="project-body">
+              <div class="meta">PyTorch Lightning · DSP <svg class="icon" aria-hidden="true"><use href="#i-ne"/></svg></div>
+              <h3>Modulation recognition</h3>
+              <p>I implemented a multiscale CNN for 24 modulation classes and a smaller model for signal types that are easy to confuse.</p>
+            </div>
+          </a>
+          <a class="project" href="https://github.com/SAMortazavi/Computational-Intelligence" target="_blank" rel="noopener noreferrer" data-tags="vision" data-reveal>
+            <div class="art"><img src="assets/projects/flower.webp" width="840" height="462" loading="lazy" decoding="async" alt=""></div>
+            <div class="project-body">
+              <div class="meta">Deep learning · Vision <svg class="icon" aria-hidden="true"><use href="#i-ne"/></svg></div>
+              <h3>Image classification</h3>
+              <p>My image classification pipeline reached <strong>98.37% accuracy</strong> on the project dataset. I also explored transfer learning, pruning and quantization.</p>
+            </div>
+          </a>
+        </div>
+        <aside class="private">
+          <div>
+            <h3>Private projects</h3>
+            <p>Much of my research and production work involves client data or proprietary systems. Where confidentiality agreements allow, I can share approved demos, technical details or additional materials.</p>
+          </div>
+          <a href="mailto:Seyyed79Abolfazl@gmail.com?subject=Private%20project%20demo%20request" class="btn">Request a demo <svg class="icon" aria-hidden="true"><use href="#i-ne"/></svg></a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="chapter honors" id="recognition" aria-labelledby="award-title">
+      <div class="wrap">
+        <div class="chapter-head"><p class="kicker"><span>05</span> Recognition</p></div>
+        <div class="honors-row" data-reveal>
+          <div class="medal" aria-hidden="true">
+            <svg viewBox="0 0 280 250">
+              <defs>
+                <path id="leaf" d="M0 0Q-10-17 1-36Q9-19 0 0Z" fill="currentColor"/>
+                <g id="laurel">
+                  <path d="M153 231Q32 218 35 115Q36 65 87 28" stroke="currentColor" fill="none" stroke-width="1.5"/>
+                  <use href="#leaf" transform="translate(125 226) rotate(-105) scale(1.04)"/>
+                  <use href="#leaf" transform="translate(119 225) rotate(-34)"/>
+                  <use href="#leaf" transform="translate(96 216) rotate(-89) scale(1.1)"/>
+                  <use href="#leaf" transform="translate(90 211) rotate(-20)"/>
+                  <use href="#leaf" transform="translate(71 199) rotate(-74) scale(1.14)"/>
+                  <use href="#leaf" transform="translate(66 193) rotate(-7) scale(.92)"/>
+                  <use href="#leaf" transform="translate(52 175) rotate(-59) scale(1.1)"/>
+                  <use href="#leaf" transform="translate(49 169) rotate(9) scale(.92)"/>
+                  <use href="#leaf" transform="translate(40 148) rotate(-42)"/>
+                  <use href="#leaf" transform="translate(38 141) rotate(25) scale(.95)"/>
+                  <use href="#leaf" transform="translate(35 118) rotate(-28) scale(.92)"/>
+                  <use href="#leaf" transform="translate(36 113) rotate(40) scale(.88)"/>
+                  <use href="#leaf" transform="translate(40 92) rotate(-11) scale(.89)"/>
+                  <use href="#leaf" transform="translate(42 86) rotate(54) scale(.8)"/>
+                  <use href="#leaf" transform="translate(53 66) rotate(10) scale(.83)"/>
+                  <use href="#leaf" transform="translate(56 62) rotate(68) scale(.78)"/>
+                  <use href="#leaf" transform="translate(69 47) rotate(43) scale(1.02)"/>
+                </g>
+              </defs>
+              <use href="#laurel"/><use href="#laurel" transform="translate(280 0) scale(-1 1)"/>
+            </svg>
+            <span>1<sup>st</sup></span>
+          </div>
+          <div>
+            <p class="meta">iAAA &nbsp; / &nbsp; November 1, 2026</p>
+            <h2 id="award-title">First place in<br><em>speaker identification</em></h2>
+            <p>I placed first among more than 200 teams in the Speaker Identification Challenge at the 3rd Iran Annual Artificial Intelligence Award.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <div class="chapter-head"><p class="kicker"><span>06</span> About</p></div>
+        <div class="bio">
+          <div class="graduation" data-reveal>
+            <img src="assets/images/graduation.jpg" loading="lazy" alt="Seyed Abolfazl Mortazavi in his graduation gown" width="640" height="640">
+          </div>
+          <div class="bio-body" data-reveal>
+            <h2 id="about-title">Education &amp; <em>teaching</em></h2>
+            <p>I started in biomedical engineering at Amirkabir and went on to study electrical engineering at Sharif. I graduated first in both cohorts and received 20/20 for both theses.</p>
+            <ol class="timeline">
+              <li><span>2023–2025</span>
+                <div><h3>M.Sc. in Electrical Engineering</h3><p>Bioelectric · Sharif University of Technology</p>
+                <p class="result">GPA 19.02 / 20 &nbsp; · &nbsp; Rank 1 / 17</p></div>
+              </li>
+              <li><span>2019–2023</span>
+                <div><h3>B.Sc. in Biomedical Engineering</h3><p>Bioelectric · Amirkabir University of Technology</p>
+                <p class="result">GPA 19.07 / 20 &nbsp; · &nbsp; Rank 1 / 121</p></div>
+              </li>
+              <li><span>Double major</span>
+                <div><h3>Electrical Engineering</h3><p>Telecommunications · Amirkabir University of Technology</p>
+                <p>I completed 130 of 140 credits toward a concurrent second major, without completing the second degree.</p>
+                <p class="result">Coursework GPA 19.38 / 20 &nbsp; · &nbsp; Rank 1 / 132</p></div>
+              </li>
+            </ol>
+          </div>
+        </div>
+        <div class="about-more" data-reveal>
+          <article>
+            <h3>Mentoring</h3>
+            <p>At Amirkabir I mentor eight students, including one bachelor’s, six master’s and one Ph.D. student. I also supported three completed undergraduate theses that earned 20/20, 19/20 and 20/20.</p>
+          </article>
+          <article>
+            <h3>Teaching</h3>
+            <p>At Sharif I assisted with Machine Learning and Neural Modeling. At Amirkabir I taught as an assistant in Blind Source Separation and Engineering Mathematics.</p>
+          </article>
+          <article>
+            <h3>Tools I use</h3>
+            <p>Python, MATLAB, MNE and AFNI for signal analysis. PyTorch, scikit-learn and OpenCV for modeling. FastAPI, Docker and MLflow for deployment and tracking.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap" data-reveal>
+        <p class="kicker">Contact</p>
+        <h2 id="contact-title">Let’s <em>talk.</em></h2>
+        <p>I’m open to Ph.D. opportunities, research collaborations and engineering roles in speech AI and machine learning.</p>
+        <div class="email-row">
+          <a class="email" href="mailto:Seyyed79Abolfazl@gmail.com">Seyyed79Abolfazl@gmail.com</a>
+          <button class="round js-only" id="copyEmail" aria-label="Copy email address" title="Copy email address"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button>
+        </div>
+        <div class="contact-links">
+          <a class="text-link" href="https://github.com/SAMortazavi" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon" aria-hidden="true"><use href="#i-ne"/></svg></a>
+          <a class="text-link" href="https://www.linkedin.com/in/SAMortazavi" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="icon" aria-hidden="true"><use href="#i-ne"/></svg></a>
+          <a class="text-link" href="Resumes/Seyed_Abolfazl_Mortazavi_Academic_CV.pdf" target="_blank" rel="noopener noreferrer">Academic CV <svg class="icon" aria-hidden="true"><use href="#i-ne"/></svg></a>
+          <a class="text-link" href="Resumes/Seyed_Abolfazl_Mortazavi_Resume.pdf" target="_blank" rel="noopener noreferrer">Industry résumé <svg class="icon" aria-hidden="true"><use href="#i-ne"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <a class="logo" href="#top" aria-label="SAM — Home">SAM<span>.</span></a>
+      <span>© <span id="year">2026</span> Seyed Abolfazl Mortazavi</span>
+      <button class="motion js-only" id="motionText">Pause animations</button>
+      <a class="text-link" href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
+    </div>
+  </footer>
+
+  <p id="feedback" role="status"></p>
+  <dialog id="search" aria-label="Quick navigation">
+    <div class="search-top">
+      <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+      <input type="search" id="query" aria-label="Search this portfolio" placeholder="Search projects, papers, CVs…" autocomplete="off" autofocus>
+      <button class="round" id="closeSearch" aria-label="Close search"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div id="results"></div>
+    <p class="hint">↑ ↓ to navigate &nbsp; · &nbsp; Enter to open &nbsp; · &nbsp; Esc to close</p>
+    <p class="sr-only" role="status" id="resultStatus"></p>
+  </dialog>
+</body>
 </html>

@@ -8,3 +8,6 @@
 *.txt  text eol=lf
 *.jpg  binary
 *.pdf  binary
+*.webp binary
+*.png  binary
+*.woff2 binary
